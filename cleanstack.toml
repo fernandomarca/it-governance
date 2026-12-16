@@ -1,0 +1,6 @@
+# Written by `cleanstack new` (ADR 0004): the CLI that created this project, its stack (ADR 0006), and
+# the layout of the code it generates. `cleanstack upgrade` explains how to move to a newer layout.
+template = "0.2.1"
+framework = "laravel-rust"
+stack = "full"
+layout = 2

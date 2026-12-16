@@ -1,0 +1,206 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@source '../js';
+
+@source not '../../src';
+@source not '../../storage';
+@source not '../../target';
+
+/* Tema copiado do padrão shadcn do controle_logistica (cores, cartões e tabelas). */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-brand-orange: var(--brand-orange);
+    --color-table-header: var(--table-header);
+    --color-table-header-foreground: var(--table-header-foreground);
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+    --radius: 0.625rem;
+    --app-header-height: 3.5rem;
+    /* #2358: fundo frio mais escuro que os cards; cabeçalho das grids em azul-marinho com filete laranja da logo. */
+    --background: oklch(0.955 0.009 262);
+    --foreground: oklch(0.24 0.06 262);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.24 0.06 262);
+    --popover: oklch(0.995 0.006 88);
+    --popover-foreground: oklch(0.24 0.06 262);
+    --primary: oklch(0.38 0.18 262);
+    --primary-foreground: oklch(0.985 0.01 90);
+    --secondary: oklch(0.82 0.16 82);
+    --secondary-foreground: oklch(0.24 0.06 262);
+    --muted: oklch(0.96 0.01 92);
+    --muted-foreground: oklch(0.5 0.03 255);
+    --accent: oklch(0.92 0.08 83);
+    --accent-foreground: oklch(0.24 0.06 262);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.885 0.012 262);
+    --input: oklch(0.885 0.012 262);
+    --ring: oklch(0.45 0.17 262);
+    --brand-orange: oklch(0.77 0.165 70);
+    --table-header: oklch(0.33 0.1 267);
+    --table-header-foreground: oklch(0.985 0.005 262);
+    --chart-1: oklch(0.38 0.18 262);
+    --chart-2: oklch(0.78 0.16 82);
+    --chart-3: oklch(0.64 0.15 42);
+    --chart-4: oklch(0.53 0.12 250);
+    --chart-5: oklch(0.7 0.13 68);
+    --sidebar: oklch(0.98 0.008 90);
+    --sidebar-foreground: oklch(0.24 0.06 262);
+    --sidebar-primary: oklch(0.38 0.18 262);
+    --sidebar-primary-foreground: oklch(0.985 0.01 90);
+    --sidebar-accent: oklch(0.92 0.08 83);
+    --sidebar-accent-foreground: oklch(0.24 0.06 262);
+    --sidebar-border: oklch(0.9 0.015 90);
+    --sidebar-ring: oklch(0.45 0.17 262);
+}
+
+.dark {
+    /* #2358: no escuro, cards e grids bem mais claros que o fundo para não "ficar tudo junto". */
+    --background: oklch(0.14 0.022 258);
+    --foreground: oklch(0.96 0.01 95);
+    --card: oklch(0.245 0.035 260);
+    --card-foreground: oklch(0.96 0.01 95);
+    --popover: oklch(0.23 0.03 258);
+    --popover-foreground: oklch(0.96 0.01 95);
+    --primary: oklch(0.62 0.19 262);
+    --primary-foreground: oklch(0.99 0.01 90);
+    --secondary: oklch(0.74 0.12 82);
+    --secondary-foreground: oklch(0.16 0.025 258);
+    --muted: oklch(0.29 0.035 260);
+    --muted-foreground: oklch(0.74 0.02 90);
+    --accent: oklch(0.3 0.05 250);
+    --accent-foreground: oklch(0.96 0.01 95);
+    --destructive: oklch(0.63 0.21 25);
+    --border: oklch(1 0 0 / 17%);
+    --input: oklch(1 0 0 / 18%);
+    --ring: oklch(0.62 0.19 262);
+    --brand-orange: oklch(0.78 0.16 70);
+    --table-header: oklch(0.36 0.12 266);
+    --table-header-foreground: oklch(0.97 0.01 262);
+    --chart-1: oklch(0.62 0.19 262);
+    --chart-2: oklch(0.74 0.12 82);
+    --chart-3: oklch(0.68 0.15 38);
+    --chart-4: oklch(0.58 0.14 245);
+    --chart-5: oklch(0.72 0.1 63);
+    --sidebar: oklch(0.11 0.02 258);
+    --sidebar-foreground: oklch(0.93 0.01 95);
+    --sidebar-primary: oklch(0.62 0.19 262);
+    --sidebar-primary-foreground: oklch(0.99 0.01 90);
+    --sidebar-accent: oklch(0.2 0.04 255);
+    --sidebar-accent-foreground: oklch(0.96 0.01 95);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.62 0.19 262);
+}
+
+/* #2358: card de indicador com a barra laranja da logo à esquerda e sombra leve. */
+@utility stat-card {
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--brand-orange);
+    background-color: var(--card);
+    color: var(--card-foreground);
+    box-shadow:
+        0 1px 2px oklch(0.25 0.05 262 / 0.08),
+        0 2px 6px oklch(0.25 0.05 262 / 0.05);
+}
+
+/* #2358: bloco de seção dentro de painéis e telas (viagem, prestação, fechamento), destacado do fundo. */
+@utility section-card {
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    color: var(--card-foreground);
+    padding: 1rem;
+    box-shadow:
+        0 1px 2px oklch(0.25 0.05 262 / 0.06),
+        0 2px 8px oklch(0.25 0.05 262 / 0.04);
+}
+
+/* No escuro a sombra some no fundo: contorno claro e sombra mais densa destacam o card. */
+.dark .section-card {
+    box-shadow:
+        0 0 0 1px oklch(1 0 0 / 0.03),
+        0 6px 18px oklch(0 0 0 / 0.4);
+}
+
+.dark .stat-card {
+    box-shadow:
+        0 0 0 1px oklch(1 0 0 / 0.04),
+        0 6px 16px oklch(0 0 0 / 0.45);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    html {
+        @apply bg-background text-foreground;
+    }
+    body {
+        @apply min-h-screen bg-background text-foreground antialiased;
+        background-image:
+            radial-gradient(circle at top left, hsl(222 66% 32% / 0.12), transparent 35%),
+            radial-gradient(circle at 85% 10%, hsl(38 95% 55% / 0.16), transparent 26%),
+            linear-gradient(to bottom, transparent, hsl(0 0% 100% / 0.04));
+        background-attachment: fixed;
+    }
+}
+
+.dark body {
+    background-image:
+        radial-gradient(circle at top left, hsl(222 84% 58% / 0.18), transparent 30%),
+        radial-gradient(circle at 90% 0%, hsl(38 96% 55% / 0.16), transparent 22%),
+        linear-gradient(to bottom, hsl(225 45% 10%), hsl(225 45% 8%));
+}
+
+/* Controles nativos (calendário, relógio, listas) seguem o tema. */
+:root {
+    color-scheme: light;
+}
+.dark {
+    color-scheme: dark;
+}
+
+@media print {
+    body {
+        background: white !important;
+    }
+}
