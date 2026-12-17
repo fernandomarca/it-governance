@@ -5,8 +5,6 @@ mod error;
 mod pagination;
 pub mod ports;
 
-pub mod identity;
-
 pub mod change_management;
 #[cfg(any(test, feature = "testing"))]
 pub mod testing;

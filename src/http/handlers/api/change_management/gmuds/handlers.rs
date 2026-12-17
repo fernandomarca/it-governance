@@ -1,16 +1,15 @@
 use application::change_management::{
     CreateGmudCommand, DeleteGmudCommand, GetGmudQuery, GmudOutput, ListGmudsQuery, UpdateGmudCommand,
 };
-use infrastructure::identity::UserModel;
 use laravel::http::{Created, NoContent};
 use laravel::pagination::{self, Paginator};
 use laravel::prelude::*;
 use utoipa::ToSchema;
 use uuid::Uuid;
 
-use crate::http::actor::actor;
+use crate::http::actor::anonymous;
 use crate::http::errors::OrHttp;
-use crate::http::openapi::{CodedErrorResponse, ErrorResponse, PaginatedResponse, ValidationErrorResponse};
+use crate::http::openapi::{CodedErrorResponse, PaginatedResponse, ValidationErrorResponse};
 use crate::http::pagination::to_paginator;
 use crate::use_cases;
 
@@ -19,7 +18,7 @@ const PER_PAGE: u64 = 15;
 /// Uma GMUD nova. O número é atribuído pelo servidor e a decisão do CCM é registrada depois,
 /// na tela de aprovação.
 #[laravel::input]
-// Qualquer um: o formulário ainda não tem login; a `/api` continua exigindo token na rota.
+// Qualquer um: sem autenticação por enquanto (virá de um Keycloak à parte).
 #[validate(anyone)]
 #[derive(ToSchema)]
 pub struct NewGmud {
@@ -124,7 +123,7 @@ impl NewGmud {
 
 /// Os novos valores da GMUD; número e decisão do CCM não mudam por aqui.
 #[laravel::input]
-// Qualquer um: o formulário ainda não tem login; a `/api` continua exigindo token na rota.
+// Qualquer um: sem autenticação por enquanto (virá de um Keycloak à parte).
 #[validate(anyone)]
 #[derive(ToSchema)]
 pub struct ChangedGmud {
@@ -245,17 +244,15 @@ pub struct VersionCheck {
     path = "/api/gmuds",
     operation_id = "gmuds.index",
     tag = "gmuds",
-    security(("bearer" = [])),
     params(("page" = Option<u64>, Query, description = "Page number, from 1")),
     responses(
         (status = 200, description = "One page of gmuds", body = PaginatedResponse<GmudOutput>),
-        (status = 401, description = "Missing or invalid token", body = ErrorResponse),
     )
 )]
-pub async fn index(Authenticated(user): Authenticated<UserModel>) -> laravel::Result<Json<Paginator<GmudOutput>>> {
+pub async fn index() -> laravel::Result<Json<Paginator<GmudOutput>>> {
     let page = use_cases::change_management::list_gmuds()
         .execute(
-            &actor(&user),
+            &anonymous(),
             ListGmudsQuery {
                 page: pagination::current_page(),
                 per_page: PER_PAGE,
@@ -273,20 +270,15 @@ pub async fn index(Authenticated(user): Authenticated<UserModel>) -> laravel::Re
     path = "/api/gmuds",
     operation_id = "gmuds.store",
     tag = "gmuds",
-    security(("bearer" = [])),
     request_body = NewGmud,
     responses(
         (status = 201, description = "Created, at version 1", body = GmudOutput),
-        (status = 401, description = "Missing or invalid token", body = ErrorResponse),
         (status = 422, description = "Invalid input", body = ValidationErrorResponse),
     )
 )]
-pub async fn store(
-    Authenticated(user): Authenticated<UserModel>,
-    Valid(input): Valid<NewGmud>,
-) -> laravel::Result<Created<GmudOutput>> {
+pub async fn store(Valid(input): Valid<NewGmud>) -> laravel::Result<Created<GmudOutput>> {
     let gmud = use_cases::change_management::create_gmud()
-        .execute(&actor(&user), input.into_command())
+        .execute(&anonymous(), input.into_command())
         .await
         .or_http()?;
 
@@ -299,20 +291,15 @@ pub async fn store(
     path = "/api/gmuds/{gmud}",
     operation_id = "gmuds.show",
     tag = "gmuds",
-    security(("bearer" = [])),
     params(("gmud" = Uuid, Path, description = "The gmud's id")),
     responses(
         (status = 200, description = "The gmud", body = GmudOutput),
-        (status = 401, description = "Missing or invalid token", body = ErrorResponse),
         (status = 404, description = "No such gmud (`not_found`)", body = CodedErrorResponse),
     )
 )]
-pub async fn show(
-    Authenticated(user): Authenticated<UserModel>,
-    Params(id): Params<Uuid>,
-) -> laravel::Result<Json<GmudOutput>> {
+pub async fn show(Params(id): Params<Uuid>) -> laravel::Result<Json<GmudOutput>> {
     let gmud = use_cases::change_management::get_gmud()
-        .execute(&actor(&user), GetGmudQuery { id })
+        .execute(&anonymous(), GetGmudQuery { id })
         .await
         .or_http()?;
 
@@ -325,24 +312,18 @@ pub async fn show(
     path = "/api/gmuds/{gmud}",
     operation_id = "gmuds.update",
     tag = "gmuds",
-    security(("bearer" = [])),
     params(("gmud" = Uuid, Path, description = "The gmud's id")),
     request_body = ChangedGmud,
     responses(
         (status = 200, description = "The gmud, at its new version", body = GmudOutput),
-        (status = 401, description = "Missing or invalid token", body = ErrorResponse),
         (status = 404, description = "No such gmud (`not_found`)", body = CodedErrorResponse),
         (status = 409, description = "Stale `expected_version` (`conflict.stale_version`)", body = CodedErrorResponse),
         (status = 422, description = "Invalid input", body = ValidationErrorResponse),
     )
 )]
-pub async fn update(
-    Authenticated(user): Authenticated<UserModel>,
-    Params(id): Params<Uuid>,
-    Valid(input): Valid<ChangedGmud>,
-) -> laravel::Result<Json<GmudOutput>> {
+pub async fn update(Params(id): Params<Uuid>, Valid(input): Valid<ChangedGmud>) -> laravel::Result<Json<GmudOutput>> {
     let gmud = use_cases::change_management::update_gmud()
-        .execute(&actor(&user), input.into_command(id))
+        .execute(&anonymous(), input.into_command(id))
         .await
         .or_http()?;
 
@@ -355,26 +336,20 @@ pub async fn update(
     path = "/api/gmuds/{gmud}",
     operation_id = "gmuds.destroy",
     tag = "gmuds",
-    security(("bearer" = [])),
     params(
         ("gmud" = Uuid, Path, description = "The gmud's id"),
         ("expected_version" = Option<u64>, Query, description = "The version the client last saw; omit to skip the check"),
     ),
     responses(
         (status = 204, description = "Deleted"),
-        (status = 401, description = "Missing or invalid token", body = ErrorResponse),
         (status = 404, description = "No such gmud (`not_found`)", body = CodedErrorResponse),
         (status = 409, description = "Stale `expected_version` (`conflict.stale_version`)", body = CodedErrorResponse),
     )
 )]
-pub async fn destroy(
-    Authenticated(user): Authenticated<UserModel>,
-    Params(id): Params<Uuid>,
-    Query(check): Query<VersionCheck>,
-) -> laravel::Result<NoContent> {
+pub async fn destroy(Params(id): Params<Uuid>, Query(check): Query<VersionCheck>) -> laravel::Result<NoContent> {
     use_cases::change_management::delete_gmud()
         .execute(
-            &actor(&user),
+            &anonymous(),
             DeleteGmudCommand {
                 id,
                 expected_version: check.expected_version,

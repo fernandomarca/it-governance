@@ -7,6 +7,7 @@ import type { HistoryEntry } from './types';
 const OPERATIONS: Record<HistoryEntry['operation'], string> = {
     created: 'Criação',
     updated: 'Edição',
+    resubmitted: 'Reenviada ao CCM',
     decided: 'Decisão do CCM',
     deleted: 'Remoção',
 };

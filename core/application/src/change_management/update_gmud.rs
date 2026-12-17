@@ -1,6 +1,6 @@
 use domain::change_management::{
     GmudBusinessApprover, GmudChangeType, GmudDetails, GmudEndTime, GmudEstimatedDuration, GmudEvent, GmudId,
-    GmudOwner, GmudOwnerEmail, GmudRequester, GmudStartTime, GmudTicket, GmudTitle,
+    GmudOwner, GmudOwnerEmail, GmudRequester, GmudRevision, GmudStartTime, GmudTicket, GmudTitle,
 };
 use uuid::Uuid;
 
@@ -58,8 +58,9 @@ impl<R: GmudRepository, A: GmudAuditLog, P: EventPublisher<GmudEvent>, U: UnitOf
         }
     }
 
-    /// Edita o conteúdo da GMUD. Número e decisão do CCM ficam como estão (a decisão muda por
-    /// `DecideGmud`). Qualquer ator pode editar enquanto não houver autenticação.
+    /// Edita o conteúdo da GMUD; o número não muda. Aprovada não pode ser editada
+    /// (`change_management.gmud_approved_locked`, `409`); rejeitada volta a aguardar o CCM
+    /// (`resubmitted` na auditoria). Qualquer ator pode editar enquanto não houver autenticação.
     #[tracing::instrument(name = "change_management.update_gmud", skip_all, fields(actor = %actor.id, gmud = %command.id), err(Display))]
     pub async fn execute(&self, actor: &Actor, command: UpdateGmudCommand) -> Result<GmudOutput, ApplicationError> {
         let (id, expected_version) = (GmudId::new(command.id), command.expected_version);
@@ -106,17 +107,20 @@ impl<R: GmudRepository, A: GmudAuditLog, P: EventPublisher<GmudEvent>, U: UnitOf
                     validation_plan: command.validation_plan,
                     communication_plan: command.communication_plan,
                     execution_evidence: command.execution_evidence,
-                    ccm_decision: gmud.ccm_decision().cloned(),
-                    ccm_decided_by: gmud.ccm_decided_by().cloned(),
-                    ccm_notes: gmud.ccm_notes().map(str::to_owned),
+                    ccm_decision: None,
+                    ccm_decided_by: None,
+                    ccm_notes: None,
                 };
-                gmud.update(details);
+                let operation = match gmud.update(details)? {
+                    GmudRevision::Edited => GmudOperation::Updated,
+                    GmudRevision::Resubmitted => GmudOperation::Resubmitted,
+                };
                 let version = self.gmuds.save(&gmud).await?;
                 self.audit
                     .record(GmudAuditRecord {
                         gmud_id: gmud.id().value(),
                         number: gmud.number().as_str().to_owned(),
-                        operation: GmudOperation::Updated,
+                        operation,
                         version,
                     })
                     .await?;
@@ -130,10 +134,11 @@ impl<R: GmudRepository, A: GmudAuditLog, P: EventPublisher<GmudEvent>, U: UnitOf
 
 #[cfg(test)]
 mod tests {
-    use domain::change_management::{Gmud, GmudCcmDecidedBy, GmudCcmDecision, GmudNumber};
+    use domain::change_management::{Gmud, GmudNumber};
 
     use super::*;
-    use crate::change_management::gmud_fakes::{InMemoryGmudAudit, InMemoryGmuds};
+    use crate::change_management::gmud_fakes::{InMemoryGmudAudit, InMemoryGmuds, stored_gmud};
+    use crate::change_management::{DecideGmud, DecideGmudCommand};
     use crate::testing::{InlineTransaction, RecordedEvents, member};
 
     async fn stored() -> (InMemoryGmuds, Uuid) {
@@ -169,9 +174,9 @@ mod tests {
                     validation_plan: "Example text".to_owned(),
                     communication_plan: "Example text".to_owned(),
                     execution_evidence: Some("Example text".to_owned()),
-                    ccm_decision: Some(GmudCcmDecision::parse("approved").unwrap()),
-                    ccm_decided_by: Some(GmudCcmDecidedBy::parse("Example").unwrap()),
-                    ccm_notes: Some("Example text".to_owned()),
+                    ccm_decision: None,
+                    ccm_decided_by: None,
+                    ccm_notes: None,
                 },
             ))
             .await
@@ -212,7 +217,7 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn it_updates_the_gmud_keeping_number_and_ccm_decision_and_audits_it() {
+    async fn it_updates_a_pending_gmud_keeping_its_number_and_audits_it() {
         let (gmuds, id) = stored().await;
         let events = RecordedEvents::default();
         let audit = InMemoryGmudAudit::default();
@@ -256,9 +261,9 @@ mod tests {
                 validation_plan: "Changed text".to_owned(),
                 communication_plan: "Changed text".to_owned(),
                 execution_evidence: Some("Changed text".to_owned()),
-                ccm_decision: Some(GmudCcmDecision::parse("approved").unwrap()),
-                ccm_decided_by: Some(GmudCcmDecidedBy::parse("Example").unwrap()),
-                ccm_notes: Some("Example text".to_owned())
+                ccm_decision: None,
+                ccm_decided_by: None,
+                ccm_notes: None
             }
         );
         assert_eq!(events.all(), [GmudEvent::Updated { id: GmudId::new(id) }]);
@@ -280,5 +285,63 @@ mod tests {
 
         assert!(matches!(stale, Err(ApplicationError::Conflict)));
         assert!(matches!(missing, Err(ApplicationError::NotFound)));
+    }
+
+    async fn decided(decision: &str) -> (InMemoryGmuds, Uuid) {
+        let (gmuds, id) = stored_gmud().await;
+        DecideGmud::new(
+            gmuds.clone(),
+            InMemoryGmudAudit::default(),
+            RecordedEvents::default(),
+            InlineTransaction::default(),
+        )
+        .execute(
+            &member(),
+            DecideGmudCommand {
+                id,
+                decision: decision.to_owned(),
+                decided_by: "Comitê".to_owned(),
+                notes: None,
+                expected_version: None,
+            },
+        )
+        .await
+        .unwrap();
+        (gmuds, id)
+    }
+
+    #[tokio::test]
+    async fn an_approved_gmud_cannot_be_edited() {
+        let (gmuds, id) = decided("approved").await;
+        let audit = InMemoryGmudAudit::default();
+        let update = UpdateGmud::new(
+            gmuds,
+            audit.clone(),
+            RecordedEvents::default(),
+            InlineTransaction::default(),
+        );
+
+        let result = update.execute(&member(), command(id, None)).await;
+
+        assert_eq!(result.unwrap_err().code(), "change_management.gmud_approved_locked");
+        assert!(audit.operations(id).is_empty());
+    }
+
+    #[tokio::test]
+    async fn editing_a_rejected_gmud_sends_it_back_to_the_ccm() {
+        let (gmuds, id) = decided("rejected").await;
+        let audit = InMemoryGmudAudit::default();
+        let update = UpdateGmud::new(
+            gmuds,
+            audit.clone(),
+            RecordedEvents::default(),
+            InlineTransaction::default(),
+        );
+
+        let output = update.execute(&member(), command(id, None)).await.unwrap();
+
+        assert_eq!(output.ccm_decision, None);
+        assert_eq!(output.version, 3);
+        assert_eq!(audit.operations(id), ["resubmitted"]);
     }
 }

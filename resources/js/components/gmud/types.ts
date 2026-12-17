@@ -34,7 +34,7 @@ export interface Gmud {
 
 export interface HistoryEntry {
     id: number;
-    operation: 'created' | 'updated' | 'decided' | 'deleted';
+    operation: 'created' | 'updated' | 'resubmitted' | 'decided' | 'deleted';
     version: number;
     db_user: string;
     performed_at: string;

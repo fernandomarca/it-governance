@@ -26,11 +26,13 @@ export default function Show({ gmud, history }: Props) {
                 }
                 actions={
                     <>
-                        <Button variant="outline" asChild>
-                            <Link href={`/gmuds/${gmud.id}/edit`}>
-                                <Pencil /> Editar
-                            </Link>
-                        </Button>
+                        {gmud.ccm_decision !== 'approved' && (
+                            <Button variant="outline" asChild>
+                                <Link href={`/gmuds/${gmud.id}/edit`}>
+                                    <Pencil /> Editar
+                                </Link>
+                            </Button>
+                        )}
                         <Button variant="outline" asChild>
                             <Link href={`/gmuds/${gmud.id}/decision`}>
                                 <Gavel /> Decisão do CCM

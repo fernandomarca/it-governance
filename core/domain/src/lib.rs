@@ -2,7 +2,6 @@
 //! context. Contexts never import each other; they share only `shared`.
 
 pub mod change_management;
-pub mod identity;
 pub mod shared;
 
 #[cfg(test)]

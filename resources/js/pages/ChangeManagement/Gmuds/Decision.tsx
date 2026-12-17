@@ -94,63 +94,83 @@ export default function Decision({ gmud, history }: Props) {
                                 Decisão <DecisionBadge decision={gmud.ccm_decision} />
                             </CardTitle>
                             <CardDescription>
-                                {gmud.ccm_decided_by
-                                    ? `Última decisão registrada por ${gmud.ccm_decided_by}.`
-                                    : 'Nenhuma decisão registrada ainda.'}
+                                {gmud.ccm_decision === 'approved'
+                                    ? 'Decisão definitiva: a GMUD está aprovada e não pode mais ser editada.'
+                                    : gmud.ccm_decision === 'rejected'
+                                      ? 'Rejeição registrada; não vira aprovação. Uma nova avaliação só depois de editar a GMUD.'
+                                      : 'A decisão é registrada uma única vez e não pode ser alterada depois.'}
                             </CardDescription>
                         </CardHeader>
                         <CardContent>
-                            <Form action={`/gmuds/${gmud.id}/decision`} method="put" className="flex flex-col gap-4">
-                                {({ errors, processing }) => (
-                                    <>
-                                        <input type="hidden" name="expected_version" value={gmud.version} />
-                                        <div className="flex flex-col gap-2">
-                                            <Label htmlFor="decision">
-                                                Aprovado/Rejeitado no CCM <span className="text-destructive">*</span>
-                                            </Label>
-                                            <Select name="decision" defaultValue={gmud.ccm_decision ?? undefined}>
-                                                <SelectTrigger
-                                                    id="decision"
-                                                    className="w-full"
-                                                    aria-invalid={!!errors.decision}
-                                                >
-                                                    <SelectValue placeholder="Selecione a decisão" />
-                                                </SelectTrigger>
-                                                <SelectContent>
-                                                    <SelectItem value="approved">Aprovada</SelectItem>
-                                                    <SelectItem value="rejected">Rejeitada</SelectItem>
-                                                </SelectContent>
-                                            </Select>
-                                            <FieldError message={errors.decision} />
-                                        </div>
-                                        <div className="flex flex-col gap-2">
-                                            <Label htmlFor="decided_by">
-                                                Registrado por <span className="text-destructive">*</span>
-                                            </Label>
-                                            <Input
-                                                id="decided_by"
-                                                name="decided_by"
-                                                defaultValue={gmud.ccm_decided_by ?? ''}
-                                                aria-invalid={!!errors.decided_by}
-                                            />
-                                            <FieldError message={errors.decided_by} />
-                                        </div>
-                                        <div className="flex flex-col gap-2">
-                                            <Label htmlFor="notes">Ressalvas</Label>
-                                            <Textarea
-                                                id="notes"
-                                                name="notes"
-                                                rows={4}
-                                                defaultValue={gmud.ccm_notes ?? ''}
-                                            />
-                                            <FieldError message={errors.notes} />
-                                        </div>
-                                        <Button type="submit" disabled={processing}>
-                                            {processing ? 'Registrando…' : 'Registrar decisão'}
-                                        </Button>
-                                    </>
-                                )}
-                            </Form>
+                            {gmud.ccm_decision ? (
+                                <dl className="flex flex-col gap-4 text-sm">
+                                    <Item label="Registrado por">{gmud.ccm_decided_by ?? '—'}</Item>
+                                    <Item label="Ressalvas">{gmud.ccm_notes ?? '—'}</Item>
+                                    {gmud.ccm_decision === 'rejected' && (
+                                        <p className="text-muted-foreground">
+                                            Para uma nova avaliação,{' '}
+                                            <Link
+                                                href={`/gmuds/${gmud.id}/edit`}
+                                                className="underline underline-offset-4"
+                                            >
+                                                edite a GMUD
+                                            </Link>
+                                            : ao salvar, ela volta para "Aguardando CCM".
+                                        </p>
+                                    )}
+                                </dl>
+                            ) : (
+                                <Form
+                                    action={`/gmuds/${gmud.id}/decision`}
+                                    method="put"
+                                    className="flex flex-col gap-4"
+                                >
+                                    {({ errors, processing }) => (
+                                        <>
+                                            <input type="hidden" name="expected_version" value={gmud.version} />
+                                            <div className="flex flex-col gap-2">
+                                                <Label htmlFor="decision">
+                                                    Aprovado/Rejeitado no CCM{' '}
+                                                    <span className="text-destructive">*</span>
+                                                </Label>
+                                                <Select name="decision">
+                                                    <SelectTrigger
+                                                        id="decision"
+                                                        className="w-full"
+                                                        aria-invalid={!!errors.decision}
+                                                    >
+                                                        <SelectValue placeholder="Selecione a decisão" />
+                                                    </SelectTrigger>
+                                                    <SelectContent>
+                                                        <SelectItem value="approved">Aprovada</SelectItem>
+                                                        <SelectItem value="rejected">Rejeitada</SelectItem>
+                                                    </SelectContent>
+                                                </Select>
+                                                <FieldError message={errors.decision} />
+                                            </div>
+                                            <div className="flex flex-col gap-2">
+                                                <Label htmlFor="decided_by">
+                                                    Registrado por <span className="text-destructive">*</span>
+                                                </Label>
+                                                <Input
+                                                    id="decided_by"
+                                                    name="decided_by"
+                                                    aria-invalid={!!errors.decided_by}
+                                                />
+                                                <FieldError message={errors.decided_by} />
+                                            </div>
+                                            <div className="flex flex-col gap-2">
+                                                <Label htmlFor="notes">Ressalvas</Label>
+                                                <Textarea id="notes" name="notes" rows={4} />
+                                                <FieldError message={errors.notes} />
+                                            </div>
+                                            <Button type="submit" disabled={processing}>
+                                                {processing ? 'Registrando…' : 'Registrar decisão'}
+                                            </Button>
+                                        </>
+                                    )}
+                                </Form>
+                            )}
                         </CardContent>
                     </Card>
                 </div>

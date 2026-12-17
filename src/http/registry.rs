@@ -10,7 +10,6 @@ use crate::http::handlers::{api, web};
 /// Every `/api` unit's routes, registered inside the authenticated `/api` group.
 pub fn api_routes(route: &mut Router) {
     api::change_management::gmuds::routes::routes(route);
-    api::identity::users::routes::routes(route);
 }
 
 /// Every page unit's routes, registered inside the authenticated web group.
@@ -21,7 +20,5 @@ pub fn web_routes(route: &mut Router) {
 
 /// The edge's document with every unit's part merged in.
 pub fn merge_api_docs(document: utoipa::openapi::OpenApi) -> utoipa::openapi::OpenApi {
-    document
-        .merge_from(api::change_management::gmuds::openapi::Api::openapi())
-        .merge_from(api::identity::users::openapi::Api::openapi())
+    document.merge_from(api::change_management::gmuds::openapi::Api::openapi())
 }

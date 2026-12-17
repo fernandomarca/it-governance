@@ -5,8 +5,6 @@ pub enum ApplicationError {
     /// A business rule of the domain was broken.
     #[error("{0}")]
     Domain(Box<dyn DomainRule>),
-    #[error("The email has already been taken.")]
-    EmailTaken,
     #[error("The resource was not found.")]
     NotFound,
     #[error("You may not perform this action.")]
@@ -30,11 +28,10 @@ impl ApplicationError {
         Self::Infrastructure(Box::new(error))
     }
 
-    /// A stable, machine-readable code for clients, such as `identity.cannot_remove_self`.
+    /// A stable, machine-readable code for clients, such as `change_management.invalid_gmud_number`.
     pub fn code(&self) -> &'static str {
         match self {
             Self::Domain(rule) => rule.code(),
-            Self::EmailTaken => "identity.email_taken",
             Self::NotFound => "not_found",
             Self::Forbidden => "forbidden",
             Self::Conflict => "conflict.stale_version",
@@ -46,7 +43,6 @@ impl ApplicationError {
     pub fn rule_kind(&self) -> Option<RuleKind> {
         match self {
             Self::Domain(rule) => Some(rule.kind()),
-            Self::EmailTaken => Some(RuleKind::InvalidInput { field: "email" }),
             _ => None,
         }
     }

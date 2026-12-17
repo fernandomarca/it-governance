@@ -8,7 +8,6 @@ use crate::outbox::OutboxMessageModel;
 pub(crate) async fn deliver(message: &OutboxMessageModel) -> laravel::Result<()> {
     match message.event_type.split_once('.') {
         Some(("change_management", _)) => crate::change_management::deliver(message).await,
-        Some(("identity", _)) => crate::identity::deliver(message).await,
         _ => Err(laravel::Error::msg(format!(
             "no context delivers `{}`",
             message.event_type

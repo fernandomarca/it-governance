@@ -3,7 +3,6 @@
 //! keeps their consumers idempotent.
 
 pub mod change_management;
-pub mod identity;
 pub mod inbox;
 pub mod outbox;
 pub mod shared;

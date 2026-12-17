@@ -1,21 +1,26 @@
-//! Property-based tests: rules that must hold for any input, not only for hand-picked examples.
+//! Testes de propriedade: regras que valem para qualquer entrada, não só para exemplos escolhidos.
 
 use proptest::prelude::*;
+use uuid::Uuid;
 
-use crate::identity::Email;
+use crate::change_management::{GmudId, GmudNumber};
 
 proptest! {
     #[test]
-    fn an_accepted_email_is_normalized_and_stable(local in "[a-zA-Z0-9._%+-]{1,20}", domain in "[a-zA-Z0-9-]{1,20}\\.[a-zA-Z]{2,6}") {
-        let email = Email::parse(&format!("  {local}@{domain} ")).unwrap();
+    fn every_assigned_number_is_valid_and_ends_with_the_id(id in any::<u128>(), year in 2000i16..=9999) {
+        let id = GmudId::new(Uuid::from_u128(id));
 
-        prop_assert_eq!(email.as_str(), email.as_str().to_lowercase());
-        prop_assert_eq!(Email::parse(email.as_str()).unwrap(), email.clone(), "parsing is idempotent");
+        let number = GmudNumber::assign(id, year);
+
+        prop_assert_eq!(GmudNumber::parse(number.as_str()), Ok(number.clone()), "o número gerado é aceito");
+        let prefix = format!("GMUD-{}-", year);
+        prop_assert!(number.as_str().starts_with(&prefix));
+        let hex = id.value().simple().to_string();
+        prop_assert!(number.as_str().ends_with(&hex[20..]));
     }
 
     #[test]
-    fn any_text_without_an_at_sign_is_rejected(text in "[^@]*") {
-        prop_assert!(Email::parse(&text).is_err());
+    fn any_text_outside_the_format_is_rejected(text in "[^G].*") {
+        prop_assert!(GmudNumber::parse(&text).is_err());
     }
-
 }

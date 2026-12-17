@@ -2301,15 +2301,15 @@
    "frameId": null,
    "roundness": null,
    "seed": 957449368,
-   "version": 1,
+   "version": 2,
    "versionNonce": 101637980,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1797008951884,
    "link": null,
    "locked": false,
-   "text": "Autenticação (futuro)\nidentifica o Ator\nna auditoria",
-   "originalText": "Autenticação (futuro)\nidentifica o Ator\nna auditoria",
+   "text": "Keycloak (futuro)\nautenticação à parte;\nidentifica o Ator",
+   "originalText": "Keycloak (futuro)\nautenticação à parte;\nidentifica o Ator",
    "fontSize": 14,
    "fontFamily": 5,
    "textAlign": "center",
@@ -2749,15 +2749,15 @@
    "frameId": null,
    "roundness": null,
    "seed": 1384049915,
-   "version": 1,
+   "version": 2,
    "versionNonce": 1997109066,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1797008951884,
    "link": null,
    "locked": false,
-   "text": "API REST /api/gmuds\n(token Bearer)\nOpenAPI em /docs",
-   "originalText": "API REST /api/gmuds\n(token Bearer)\nOpenAPI em /docs",
+   "text": "API REST /api/gmuds\n(sem autenticação)\nOpenAPI em /docs",
+   "originalText": "API REST /api/gmuds\n(sem autenticação)\nOpenAPI em /docs",
    "fontSize": 14,
    "fontFamily": 5,
    "textAlign": "center",
@@ -3031,7 +3031,7 @@
    "x": 568,
    "y": 481.25,
    "width": 264,
-   "height": 227.5,
+   "height": 245.0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -3044,15 +3044,15 @@
    "frameId": null,
    "roundness": null,
    "seed": 1995226583,
-   "version": 1,
+   "version": 3,
    "versionNonce": 215686309,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1797008951884,
    "link": null,
    "locked": false,
-   "text": "domain (Rust puro)\n\nagregado Gmud\nnúmero GMUD-AAAA-xxxxxxxxxxxx\n(12 últimos dígitos do UUIDv7)\n\nregras: hora HH:MM, tipo,\ndecisão do CCM, e-mail\nedição não muda número\nnem decisão\n\neventos: Created, Updated,\nDecided, Removed",
-   "originalText": "domain (Rust puro)\n\nagregado Gmud\nnúmero GMUD-AAAA-xxxxxxxxxxxx\n(12 últimos dígitos do UUIDv7)\n\nregras: hora HH:MM, tipo,\ndecisão do CCM, e-mail\nedição não muda número\nnem decisão\n\neventos: Created, Updated,\nDecided, Removed",
+   "text": "domain (Rust puro)\n\nagregado Gmud\nnúmero GMUD-AAAA-xxxxxxxxxxxx\n(12 últimos dígitos do UUIDv7)\n\nregras: hora HH:MM, tipo, e-mail\ndecisão do CCM: uma por avaliação\naprovada: travada para edição\nrejeitada: editar reenvia ao CCM\nedição não muda número nem decisão\n\neventos: Created, Updated,\nDecided, Removed",
+   "originalText": "domain (Rust puro)\n\nagregado Gmud\nnúmero GMUD-AAAA-xxxxxxxxxxxx\n(12 últimos dígitos do UUIDv7)\n\nregras: hora HH:MM, tipo, e-mail\ndecisão do CCM: uma por avaliação\naprovada: travada para edição\nrejeitada: editar reenvia ao CCM\nedição não muda número nem decisão\n\neventos: Created, Updated,\nDecided, Removed",
    "fontSize": 14,
    "fontFamily": 5,
    "textAlign": "center",
@@ -3920,7 +3920,7 @@
    "x": 1868,
    "y": 117.5,
    "width": 324,
-   "height": 175.0,
+   "height": 210.0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -3933,15 +3933,15 @@
    "frameId": null,
    "roundness": null,
    "seed": 491298930,
-   "version": 1,
+   "version": 4,
    "versionNonce": 936150588,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1797008951884,
    "link": null,
    "locked": false,
-   "text": "gmuds\n(number único · ccm_decision)\n\ngmud_audit_logs\n(created · updated · decided · deleted,\ndb_user, performed_at UTC)\n\noutbox_messages · inbox_messages\nusers · sessions · cache\njobs · failed_jobs · migrations",
-   "originalText": "gmuds\n(number único · ccm_decision)\n\ngmud_audit_logs\n(created · updated · decided · deleted,\ndb_user, performed_at UTC)\n\noutbox_messages · inbox_messages\nusers · sessions · cache\njobs · failed_jobs · migrations",
+   "text": "gmuds\n(number único · ccm_decision ·\ndeleted_at: remoção lógica)\n\ngmud_audit_logs\n(created · updated · resubmitted ·\ndecided · deleted,\ndb_user, performed_at UTC)\n\noutbox_messages · inbox_messages\njobs (fila) · failed_jobs\nsessions · cache · migrations",
+   "originalText": "gmuds\n(number único · ccm_decision ·\ndeleted_at: remoção lógica)\n\ngmud_audit_logs\n(created · updated · resubmitted ·\ndecided · deleted,\ndb_user, performed_at UTC)\n\noutbox_messages · inbox_messages\njobs (fila) · failed_jobs\nsessions · cache · migrations",
    "fontSize": 14,
    "fontFamily": 5,
    "textAlign": "center",
@@ -4674,9 +4674,9 @@
   {
    "type": "text",
    "id": "fa02eaec96ef2ad6b97e",
-   "x": 1700.8931383450054,
+   "x": 1646.8931383450054,
    "y": 680.007851443468,
-   "width": 108.0,
+   "width": 216.0,
    "height": 37.5,
    "angle": 0,
    "strokeColor": "#1e1e1e",
@@ -4690,15 +4690,15 @@
    "frameId": null,
    "roundness": null,
    "seed": 1215470158,
-   "version": 1,
+   "version": 2,
    "versionNonce": 431756351,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1797008951884,
    "link": null,
    "locked": false,
-   "text": "Redis 7\nfila de jobs",
-   "originalText": "Redis 7\nfila de jobs",
+   "text": "Fila de jobs\ntabela jobs (PostgreSQL)",
+   "originalText": "Fila de jobs\ntabela jobs (PostgreSQL)",
    "fontSize": 15,
    "fontFamily": 5,
    "textAlign": "center",
@@ -5640,9 +5640,9 @@
   {
    "type": "text",
    "id": "d50755d9a5d04d531e12",
-   "x": -57.11809058050244,
+   "x": -30.11809058050244,
    "y": 1012.39942473426,
-   "width": 306.0,
+   "width": 252.0,
    "height": 75.0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
@@ -5656,15 +5656,15 @@
    "frameId": null,
    "roundness": null,
    "seed": 661300943,
-   "version": 1,
+   "version": 2,
    "versionNonce": 2140506493,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1797008951884,
    "link": null,
    "locked": false,
-   "text": "Docker\nimagem única (Dockerfile)\ncompose: postgres · redis ·\nweb · worker · scheduler · migrate",
-   "originalText": "Docker\nimagem única (Dockerfile)\ncompose: postgres · redis ·\nweb · worker · scheduler · migrate",
+   "text": "Docker\nimagem única (Dockerfile)\ncompose: postgres · web ·\nworker · scheduler · migrate",
+   "originalText": "Docker\nimagem única (Dockerfile)\ncompose: postgres · web ·\nworker · scheduler · migrate",
    "fontSize": 15,
    "fontFamily": 5,
    "textAlign": "center",
@@ -6057,20 +6057,2737 @@
    "frameId": null,
    "roundness": null,
    "seed": 187463723,
-   "version": 1,
+   "version": 2,
    "versionNonce": 1366556921,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1797008951884,
    "link": null,
    "locked": false,
-   "text": "Legenda\n— seta contínua: fluxo de requisição / dados\n- - tracejada: dependência ou previsto\nlaranja: tela do CCM (aprovação em outro momento)\ncinza tracejado: autenticação ainda não existe",
-   "originalText": "Legenda\n— seta contínua: fluxo de requisição / dados\n- - tracejada: dependência ou previsto\nlaranja: tela do CCM (aprovação em outro momento)\ncinza tracejado: autenticação ainda não existe",
+   "text": "Legenda\n— seta contínua: fluxo de requisição / dados\n- - tracejada: dependência ou previsto\nlaranja: tela do CCM (aprovação em outro momento)\ncinza tracejado: Keycloak ainda não integrado",
+   "originalText": "Legenda\n— seta contínua: fluxo de requisição / dados\n- - tracejada: dependência ou previsto\nlaranja: tela do CCM (aprovação em outro momento)\ncinza tracejado: Keycloak ainda não integrado",
    "fontSize": 14,
    "fontFamily": 5,
    "textAlign": "center",
    "verticalAlign": "middle",
    "containerId": "304b8590de9e37575260",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "rectangle",
+   "id": "6513270e269e0d37f2a7",
+   "x": -30,
+   "y": 1260,
+   "width": 2230,
+   "height": 1180,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "#f8f9fa",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 207388625,
+   "version": 1,
+   "versionNonce": 311111476,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "text",
+   "id": "5d9dc9f81818e811892f",
+   "x": 0,
+   "y": 1284,
+   "width": 1041.6,
+   "height": 35.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 249103478,
+   "version": 1,
+   "versionNonce": 922121677,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "text": "Eventos: outbox, entrega, consumo e inbox — como funciona hoje",
+   "originalText": "Eventos: outbox, entrega, consumo e inbox — como funciona hoje",
+   "fontSize": 28,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "text",
+   "id": "6b0d549b6f03675a1600",
+   "x": 0,
+   "y": 1326,
+   "width": 882.0,
+   "height": 17.5,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 300026768,
+   "version": 1,
+   "versionNonce": 1033639717,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "text": "core/infrastructure/src/outbox · inbox · registry.rs (gerado por cleanstack sync) · src/console/outbox.rs",
+   "originalText": "core/infrastructure/src/outbox · inbox · registry.rs (gerado por cleanstack sync) · src/console/outbox.rs",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "rectangle",
+   "id": "0f21ddb66cad4a268d11",
+   "x": 0,
+   "y": 1470,
+   "width": 330,
+   "height": 250,
+   "angle": 0,
+   "strokeColor": "#6741d9",
+   "backgroundColor": "#f3f0ff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 531725348,
+   "version": 1,
+   "versionNonce": 958804058,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "f29d0da9953f48f1a09f"
+    }
+   ],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "text",
+   "id": "f29d0da9953f48f1a09f",
+   "x": 12,
+   "y": 1516.25,
+   "width": 306,
+   "height": 157.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 265695474,
+   "version": 1,
+   "versionNonce": 1703729685,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "text": "1. Caso de uso (application)\n\nCreateGmud · UpdateGmud\nDecideGmud · DeleteGmud\n\no agregado Gmud registra\nGmudEvent: Created, Updated,\nDecided, Removed\n(pull_events)",
+   "originalText": "1. Caso de uso (application)\n\nCreateGmud · UpdateGmud\nDecideGmud · DeleteGmud\n\no agregado Gmud registra\nGmudEvent: Created, Updated,\nDecided, Removed\n(pull_events)",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "containerId": "0f21ddb66cad4a268d11",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "rectangle",
+   "id": "0becd7b03898d190f9eb",
+   "x": 370,
+   "y": 1470,
+   "width": 330,
+   "height": 250,
+   "angle": 0,
+   "strokeColor": "#6741d9",
+   "backgroundColor": "#f3f0ff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 571981486,
+   "version": 1,
+   "versionNonce": 1243862423,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "1e27a1c08a6a63ec24ed"
+    }
+   ],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "text",
+   "id": "1e27a1c08a6a63ec24ed",
+   "x": 382,
+   "y": 1516.25,
+   "width": 306,
+   "height": 157.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 1324919353,
+   "version": 1,
+   "versionNonce": 776213900,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "text": "2. Uma transação (UnitOfWork)\n\ngrava gmuds (versão otimista)\ngrava gmud_audit_logs\nOutboxGmudEvents → outbox::record\nINSERT outbox_messages:\nevent_type, event_version,\naggregate_id, payload (JSON),\ncorrelation_id (X-Request-Id)",
+   "originalText": "2. Uma transação (UnitOfWork)\n\ngrava gmuds (versão otimista)\ngrava gmud_audit_logs\nOutboxGmudEvents → outbox::record\nINSERT outbox_messages:\nevent_type, event_version,\naggregate_id, payload (JSON),\ncorrelation_id (X-Request-Id)",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "containerId": "0becd7b03898d190f9eb",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "rectangle",
+   "id": "a38fd547923a736994e3",
+   "x": 740,
+   "y": 1470,
+   "width": 330,
+   "height": 250,
+   "angle": 0,
+   "strokeColor": "#1971c2",
+   "backgroundColor": "#e7f5ff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 806899910,
+   "version": 1,
+   "versionNonce": 1599435268,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "1012f037b64ce4228c38"
+    }
+   ],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "text",
+   "id": "1012f037b64ce4228c38",
+   "x": 752,
+   "y": 1507.5,
+   "width": 306,
+   "height": 175.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 255985077,
+   "version": 1,
+   "versionNonce": 884585952,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "text": "3. Depois do COMMIT\n\nRelayOutbox.dispatch()\n→ job na fila (tabela jobs)\n\nrollback descarta o evento\ne o job juntos\n\nse enfileirar falhar: dado já\ngravado, requisição dá erro",
+   "originalText": "3. Depois do COMMIT\n\nRelayOutbox.dispatch()\n→ job na fila (tabela jobs)\n\nrollback descarta o evento\ne o job juntos\n\nse enfileirar falhar: dado já\ngravado, requisição dá erro",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "containerId": "a38fd547923a736994e3",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "rectangle",
+   "id": "6d76b07e881ed162ae2e",
+   "x": 1110,
+   "y": 1470,
+   "width": 330,
+   "height": 250,
+   "angle": 0,
+   "strokeColor": "#1971c2",
+   "backgroundColor": "#e7f5ff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1349251824,
+   "version": 1,
+   "versionNonce": 1999744785,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "5c90a9587403e430ec66"
+    }
+   ],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "text",
+   "id": "5c90a9587403e430ec66",
+   "x": 1122,
+   "y": 1516.25,
+   "width": 306,
+   "height": 157.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 1287489454,
+   "version": 1,
+   "versionNonce": 1066984056,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "text": "4. queue:work roda RelayOutbox\n\nrelay(100), numa transação:\nSELECT pendentes\n(published_at e failed_at nulos)\nordem created_at, id\nFOR UPDATE SKIP LOCKED\n→ relays em paralelo não\nentregam a mesma mensagem",
+   "originalText": "4. queue:work roda RelayOutbox\n\nrelay(100), numa transação:\nSELECT pendentes\n(published_at e failed_at nulos)\nordem created_at, id\nFOR UPDATE SKIP LOCKED\n→ relays em paralelo não\nentregam a mesma mensagem",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "containerId": "6d76b07e881ed162ae2e",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "rectangle",
+   "id": "c7a2ea20b2f14c942e05",
+   "x": 1480,
+   "y": 1470,
+   "width": 330,
+   "height": 250,
+   "angle": 0,
+   "strokeColor": "#e8590c",
+   "backgroundColor": "#fff4e6",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1048386556,
+   "version": 1,
+   "versionNonce": 351564608,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "7ebff206867347214cdd"
+    }
+   ],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "text",
+   "id": "7ebff206867347214cdd",
+   "x": 1492,
+   "y": 1516.25,
+   "width": 306,
+   "height": 157.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 1475216846,
+   "version": 1,
+   "versionNonce": 1927728187,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "text": "5. Cada mensagem (savepoint)\n\nregistry::deliver\n→ contexto dono, pelo prefixo\ndo event_type\n\ndepois registry::consume\n→ consumers.rs dos outros\ncontextos",
+   "originalText": "5. Cada mensagem (savepoint)\n\nregistry::deliver\n→ contexto dono, pelo prefixo\ndo event_type\n\ndepois registry::consume\n→ consumers.rs dos outros\ncontextos",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "containerId": "c7a2ea20b2f14c942e05",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "rectangle",
+   "id": "12bd4acefaecbd389be4",
+   "x": 1850,
+   "y": 1470,
+   "width": 330,
+   "height": 250,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#ebfbee",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 507088657,
+   "version": 1,
+   "versionNonce": 1795823849,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "26e875555790f82ec1d3"
+    }
+   ],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "text",
+   "id": "26e875555790f82ec1d3",
+   "x": 1862,
+   "y": 1533.75,
+   "width": 306,
+   "height": 122.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 2100080515,
+   "version": 1,
+   "versionNonce": 1811180650,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "text": "6. Sucesso\n\npublished_at = now()\n\na mensagem sai da fila de\npendentes e fica guardada\naté o outbox:prune",
+   "originalText": "6. Sucesso\n\npublished_at = now()\n\na mensagem sai da fila de\npendentes e fica guardada\naté o outbox:prune",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "containerId": "12bd4acefaecbd389be4",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "arrow",
+   "id": "13deef86ab1031d0f646",
+   "x": 334,
+   "y": 1595.0,
+   "width": 32,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1347535309,
+   "version": 1,
+   "versionNonce": 1460814403,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "points": [
+    [
+     0,
+     0.0
+    ],
+    [
+     32,
+     0.0
+    ]
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "startArrowhead": null,
+   "endArrowhead": "arrow",
+   "lastCommittedPoint": null,
+   "elbowed": false
+  },
+  {
+   "type": "arrow",
+   "id": "7f26144b98289fcd59a5",
+   "x": 704,
+   "y": 1595.0,
+   "width": 32,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1959386987,
+   "version": 1,
+   "versionNonce": 295334610,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "points": [
+    [
+     0,
+     0.0
+    ],
+    [
+     32,
+     0.0
+    ]
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "startArrowhead": null,
+   "endArrowhead": "arrow",
+   "lastCommittedPoint": null,
+   "elbowed": false
+  },
+  {
+   "type": "arrow",
+   "id": "451abd81f1d69ed617f5",
+   "x": 1074,
+   "y": 1595.0,
+   "width": 32,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 2036236842,
+   "version": 1,
+   "versionNonce": 279172787,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "points": [
+    [
+     0,
+     0.0
+    ],
+    [
+     32,
+     0.0
+    ]
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "startArrowhead": null,
+   "endArrowhead": "arrow",
+   "lastCommittedPoint": null,
+   "elbowed": false
+  },
+  {
+   "type": "arrow",
+   "id": "4f426dcbb394fb36bb2d",
+   "x": 1444,
+   "y": 1595.0,
+   "width": 32,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1914012529,
+   "version": 1,
+   "versionNonce": 1222328496,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "points": [
+    [
+     0,
+     0.0
+    ],
+    [
+     32,
+     0.0
+    ]
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "startArrowhead": null,
+   "endArrowhead": "arrow",
+   "lastCommittedPoint": null,
+   "elbowed": false
+  },
+  {
+   "type": "arrow",
+   "id": "ab2cd31ee315128862c3",
+   "x": 1814,
+   "y": 1595.0,
+   "width": 32,
+   "height": 0.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1490376254,
+   "version": 1,
+   "versionNonce": 96907016,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "points": [
+    [
+     0,
+     0.0
+    ],
+    [
+     32,
+     0.0
+    ]
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "startArrowhead": null,
+   "endArrowhead": "arrow",
+   "lastCommittedPoint": null,
+   "elbowed": false
+  },
+  {
+   "type": "line",
+   "version": 4556,
+   "versionNonce": 1444316584,
+   "isDeleted": false,
+   "id": "2b0537e65affb2297631",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "angle": 0,
+   "x": 506.5658768663109,
+   "y": 1352.1322686256817,
+   "strokeColor": "#000000",
+   "backgroundColor": "#ced4da",
+   "width": 77.09201683999922,
+   "height": 99.49948667804088,
+   "seed": 1335891891,
+   "groupIds": [
+    "5bd86d40fc891b4a6a50",
+    "f52ddf5d616499c9e25a"
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "lastCommittedPoint": null,
+   "startArrowhead": null,
+   "endArrowhead": null,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0.2542098813493443,
+     75.20117273657175
+    ],
+    [
+     0.011896425679918422,
+     83.76249969444815
+    ],
+    [
+     3.970409367559332,
+     87.46174320643391
+    ],
+    [
+     17.75573317066317,
+     90.59250103325854
+    ],
+    [
+     41.05683533152865,
+     91.56737225214069
+    ],
+    [
+     63.319497586673116,
+     90.01084754868091
+    ],
+    [
+     75.14781395923075,
+     86.28844687220405
+    ],
+    [
+     76.81603792670788,
+     83.15042405259751
+    ],
+    [
+     77.05033394391478,
+     76.25776215104557
+    ],
+    [
+     76.86643881413028,
+     6.3089586511537865
+    ],
+    [
+     76.45188016352971,
+     -0.2999144698665015
+    ],
+    [
+     71.50179495549581,
+     -3.9936571317850627
+    ],
+    [
+     61.077971898861186,
+     -6.132877429442784
+    ],
+    [
+     37.32348754161154,
+     -7.932114425900202
+    ],
+    [
+     18.278415656797975,
+     -6.859225353587373
+    ],
+    [
+     3.2995959613238286,
+     -3.2201165291205287
+    ],
+    [
+     -0.04168289608444441,
+     -0.045185660461322996
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "frameId": null,
+   "roundness": {
+    "type": 2
+   },
+   "boundElements": [],
+   "updated": 1797008951884,
+   "created": null,
+   "link": null,
+   "locked": false,
+   "polygon": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "line",
+   "version": 2261,
+   "versionNonce": 549193944,
+   "isDeleted": false,
+   "id": "0f17a3007e62aa0a1df9",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "angle": 0,
+   "x": 507.08980630458586,
+   "y": 1409.2585522834115,
+   "strokeColor": "#000000",
+   "backgroundColor": "transparent",
+   "width": 77.17198221193564,
+   "height": 8.562348957853036,
+   "seed": 198488317,
+   "groupIds": [
+    "5bd86d40fc891b4a6a50",
+    "f52ddf5d616499c9e25a"
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "lastCommittedPoint": null,
+   "startArrowhead": null,
+   "endArrowhead": null,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     2.033150371639873,
+     3.413095389435587
+    ],
+    [
+     10.801287372573954,
+     6.276651055277943
+    ],
+    [
+     22.468666942209353,
+     8.010803051612635
+    ],
+    [
+     40.747074201802775,
+     8.168828515515864
+    ],
+    [
+     62.077348233027564,
+     7.0647721921469495
+    ],
+    [
+     74.53446931782398,
+     3.04824021069218
+    ],
+    [
+     77.17198221193564,
+     -0.3935204423371723
+    ]
+   ],
+   "frameId": null,
+   "roundness": {
+    "type": 2
+   },
+   "boundElements": [],
+   "updated": 1797008951884,
+   "created": null,
+   "link": null,
+   "locked": false,
+   "polygon": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "line",
+   "version": 2347,
+   "versionNonce": 1602719912,
+   "isDeleted": false,
+   "id": "211c70cf49952399c4aa",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "angle": 0,
+   "x": 506.05794898208205,
+   "y": 1380.2944969481885,
+   "strokeColor": "#000000",
+   "backgroundColor": "transparent",
+   "width": 77.17198221193564,
+   "height": 8.562348957853036,
+   "seed": 1304996179,
+   "groupIds": [
+    "5bd86d40fc891b4a6a50",
+    "f52ddf5d616499c9e25a"
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "lastCommittedPoint": null,
+   "startArrowhead": null,
+   "endArrowhead": null,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     2.033150371639873,
+     3.413095389435587
+    ],
+    [
+     10.801287372573954,
+     6.276651055277943
+    ],
+    [
+     22.468666942209353,
+     8.010803051612635
+    ],
+    [
+     40.747074201802775,
+     8.168828515515864
+    ],
+    [
+     62.077348233027564,
+     7.0647721921469495
+    ],
+    [
+     74.53446931782398,
+     3.04824021069218
+    ],
+    [
+     77.17198221193564,
+     -0.3935204423371723
+    ]
+   ],
+   "frameId": null,
+   "roundness": {
+    "type": 2
+   },
+   "boundElements": [],
+   "updated": 1797008951884,
+   "created": null,
+   "link": null,
+   "locked": false,
+   "polygon": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "ellipse",
+   "version": 5344,
+   "versionNonce": 1794452952,
+   "isDeleted": false,
+   "id": "6415479c65dc9f503f63",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "angle": 0,
+   "x": 505.0,
+   "y": 1345.0,
+   "strokeColor": "#000000",
+   "backgroundColor": "#fff",
+   "width": 76.59753601865496,
+   "height": 15.49127539284798,
+   "seed": 1332709725,
+   "groupIds": [
+    "5bd86d40fc891b4a6a50",
+    "f52ddf5d616499c9e25a"
+   ],
+   "frameId": null,
+   "roundness": null,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "created": null,
+   "link": null,
+   "locked": false,
+   "arc": null,
+   "startBinding": null,
+   "endBinding": null,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "ellipse",
+   "version": 748,
+   "versionNonce": 1285503912,
+   "isDeleted": false,
+   "id": "14a0f9e77f1b103cdf15",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "angle": 0,
+   "x": 541.4919871052225,
+   "y": 1369.4766676799036,
+   "strokeColor": "#000000",
+   "backgroundColor": "#868e96",
+   "width": 11.226103154161754,
+   "height": 12.183758484455605,
+   "seed": 1210975987,
+   "groupIds": [
+    "5bd86d40fc891b4a6a50",
+    "f52ddf5d616499c9e25a"
+   ],
+   "frameId": null,
+   "roundness": null,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "created": null,
+   "link": null,
+   "locked": false,
+   "arc": null,
+   "startBinding": null,
+   "endBinding": null,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "ellipse",
+   "version": 1036,
+   "versionNonce": 1019327192,
+   "isDeleted": false,
+   "id": "8ca8181166d2287672fd",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "angle": 0,
+   "x": 541.8431288891561,
+   "y": 1395.6932819669687,
+   "strokeColor": "#000000",
+   "backgroundColor": "#868e96",
+   "width": 11.226103154161754,
+   "height": 12.183758484455605,
+   "seed": 516969917,
+   "groupIds": [
+    "5bd86d40fc891b4a6a50",
+    "f52ddf5d616499c9e25a"
+   ],
+   "frameId": null,
+   "roundness": null,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "created": null,
+   "link": null,
+   "locked": false,
+   "arc": null,
+   "startBinding": null,
+   "endBinding": null,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "ellipse",
+   "version": 919,
+   "versionNonce": 797542056,
+   "isDeleted": false,
+   "id": "d1bc52d9230d977ee225",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "angle": 6.239590202363168,
+   "x": 542.4919871052225,
+   "y": 1424.462008538275,
+   "strokeColor": "#000000",
+   "backgroundColor": "#868e96",
+   "width": 11.226103154161754,
+   "height": 12.183758484455605,
+   "seed": 894873747,
+   "groupIds": [
+    "5bd86d40fc891b4a6a50",
+    "f52ddf5d616499c9e25a"
+   ],
+   "frameId": null,
+   "roundness": null,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "created": null,
+   "link": null,
+   "locked": false,
+   "arc": null,
+   "startBinding": null,
+   "endBinding": null,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "line",
+   "version": 3297,
+   "versionNonce": 1280242392,
+   "isDeleted": false,
+   "id": "0fef792866836886a260",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "angle": 4.70956944444772,
+   "x": 891.3429034621292,
+   "y": 1330.0,
+   "strokeColor": "#000000",
+   "backgroundColor": "#eeeeee",
+   "width": 30.287538051612383,
+   "height": 132.00785144346798,
+   "seed": 1277712947,
+   "groupIds": [
+    "d953ee261d87cec31f72",
+    "774b15d7fa529ba3fe3b"
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "lastCommittedPoint": null,
+   "startArrowhead": null,
+   "endArrowhead": null,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     30.287538051612383,
+     -0.11650710006517216
+    ],
+    [
+     30.02788177502774,
+     118.710143411859
+    ],
+    [
+     14.564547314612076,
+     131.8913443434028
+    ],
+    [
+     0.4748976637534253,
+     117.98285666599774
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "frameId": null,
+   "roundness": null,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "created": null,
+   "link": null,
+   "locked": false,
+   "polygon": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1215,
+   "versionNonce": 443565736,
+   "isDeleted": false,
+   "id": "3571810afc132d0d113d",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "angle": 0,
+   "x": 845.0,
+   "y": 1389.7988179775848,
+   "strokeColor": "#000000",
+   "backgroundColor": "#868e96",
+   "width": 24.640488107542613,
+   "height": 16.377809460702043,
+   "seed": 399445117,
+   "groupIds": [
+    "15fc899e4fd58dbe7bdc",
+    "d953ee261d87cec31f72",
+    "774b15d7fa529ba3fe3b"
+   ],
+   "frameId": null,
+   "roundness": null,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "created": null,
+   "link": null,
+   "locked": false,
+   "startBinding": null,
+   "endBinding": null,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "line",
+   "version": 2539,
+   "versionNonce": 949671896,
+   "isDeleted": false,
+   "id": "570dc1951c2442f9298c",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "angle": 0,
+   "x": 857.9719191937064,
+   "y": 1397.825650113047,
+   "strokeColor": "#000000",
+   "backgroundColor": "#ced4da",
+   "width": 23.986128533027035,
+   "height": 7.736975399745363,
+   "seed": 2074001629,
+   "groupIds": [
+    "15fc899e4fd58dbe7bdc",
+    "d953ee261d87cec31f72",
+    "774b15d7fa529ba3fe3b"
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "lastCommittedPoint": null,
+   "startArrowhead": null,
+   "endArrowhead": null,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     11.687468379931323,
+     -7.736975399745363
+    ],
+    [
+     -12.29866015309571,
+     -7.64224028784472
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "frameId": null,
+   "roundness": null,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "created": null,
+   "link": null,
+   "locked": false,
+   "polygon": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "line",
+   "version": 1481,
+   "versionNonce": 1426141608,
+   "isDeleted": false,
+   "id": "000f49c81a358ca00d75",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "dotted",
+   "roughness": 1,
+   "opacity": 100,
+   "angle": 0,
+   "x": 897.2040898054336,
+   "y": 1399.2314559152974,
+   "strokeColor": "#000000",
+   "backgroundColor": "#868e96",
+   "width": 30.96121780054944,
+   "height": 0.5735703004391425,
+   "seed": 345241875,
+   "groupIds": [
+    "d953ee261d87cec31f72",
+    "774b15d7fa529ba3fe3b"
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "lastCommittedPoint": null,
+   "startArrowhead": null,
+   "endArrowhead": null,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     30.96121780054944,
+     -0.5735703004391425
+    ]
+   ],
+   "frameId": null,
+   "roundness": null,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "created": null,
+   "link": null,
+   "locked": false,
+   "polygon": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1291,
+   "versionNonce": 1545739480,
+   "isDeleted": false,
+   "id": "19f9919c895fd7b326b9",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "angle": 0,
+   "x": 874.4542069664103,
+   "y": 1389.9406520400223,
+   "strokeColor": "#000000",
+   "backgroundColor": "#868e96",
+   "width": 24.640488107542613,
+   "height": 16.377809460702043,
+   "seed": 1322348573,
+   "groupIds": [
+    "42d87208d86f40f6b239",
+    "d953ee261d87cec31f72",
+    "774b15d7fa529ba3fe3b"
+   ],
+   "frameId": null,
+   "roundness": null,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "created": null,
+   "link": null,
+   "locked": false,
+   "startBinding": null,
+   "endBinding": null,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "line",
+   "version": 2612,
+   "versionNonce": 71089320,
+   "isDeleted": false,
+   "id": "068739fa9d1de2a05d15",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "angle": 0,
+   "x": 887.4458440331222,
+   "y": 1397.3944296465024,
+   "strokeColor": "#000000",
+   "backgroundColor": "#ced4da",
+   "width": 23.986128533027035,
+   "height": 7.736975399745363,
+   "seed": 1431497779,
+   "groupIds": [
+    "42d87208d86f40f6b239",
+    "d953ee261d87cec31f72",
+    "774b15d7fa529ba3fe3b"
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "lastCommittedPoint": null,
+   "startArrowhead": null,
+   "endArrowhead": null,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     11.687468379931323,
+     -7.736975399745363
+    ],
+    [
+     -12.29866015309571,
+     -7.64224028784472
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "frameId": null,
+   "roundness": null,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "created": null,
+   "link": null,
+   "locked": false,
+   "polygon": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1340,
+   "versionNonce": 2021179864,
+   "isDeleted": false,
+   "id": "9d33a01c353c631cdfd4",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "angle": 0,
+   "x": 927.3110342351756,
+   "y": 1389.3733157902675,
+   "strokeColor": "#000000",
+   "backgroundColor": "#868e96",
+   "width": 24.640488107542613,
+   "height": 16.377809460702043,
+   "seed": 247948413,
+   "groupIds": [
+    "d17e44973d4882a5ce5b",
+    "d953ee261d87cec31f72",
+    "774b15d7fa529ba3fe3b"
+   ],
+   "frameId": null,
+   "roundness": null,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "created": null,
+   "link": null,
+   "locked": false,
+   "startBinding": null,
+   "endBinding": null,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "line",
+   "version": 2697,
+   "versionNonce": 2043602856,
+   "isDeleted": false,
+   "id": "4093f6dea268aa872607",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "angle": 0,
+   "x": 940.8001481569838,
+   "y": 1396.4742023125152,
+   "strokeColor": "#000000",
+   "backgroundColor": "#ced4da",
+   "width": 23.986128533027035,
+   "height": 7.736975399745363,
+   "seed": 791473619,
+   "groupIds": [
+    "d17e44973d4882a5ce5b",
+    "d953ee261d87cec31f72",
+    "774b15d7fa529ba3fe3b"
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "lastCommittedPoint": null,
+   "startArrowhead": null,
+   "endArrowhead": null,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     11.687468379931323,
+     -7.736975399745363
+    ],
+    [
+     -12.29866015309571,
+     -7.64224028784472
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "frameId": null,
+   "roundness": null,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "created": null,
+   "link": null,
+   "locked": false,
+   "polygon": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 751,
+   "versionNonce": 1749404072,
+   "isDeleted": false,
+   "id": "efe09f07cefe2a1f727d",
+   "fillStyle": "cross-hatch",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "angle": 0,
+   "x": 1250.0,
+   "y": 1370.0,
+   "strokeColor": "#000000",
+   "backgroundColor": "#ced4da",
+   "width": 37.26835999695436,
+   "height": 69.56760532764793,
+   "seed": 372949593,
+   "groupIds": [
+    "a72991b9e8c147437abe"
+   ],
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "frameId": null,
+   "roundness": null,
+   "created": null,
+   "startBinding": null,
+   "endBinding": null,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "line",
+   "version": 596,
+   "versionNonce": 1932416168,
+   "isDeleted": false,
+   "id": "f47aebdd597a1ecffcf0",
+   "fillStyle": "cross-hatch",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "angle": 0,
+   "x": 1254.4845573331304,
+   "y": 1377.6959506659557,
+   "strokeColor": "#000000",
+   "backgroundColor": "#ced4da",
+   "width": 28.572409330998198,
+   "height": 2.2737367544323206e-13,
+   "seed": 627417527,
+   "groupIds": [
+    "a72991b9e8c147437abe"
+   ],
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "startBinding": null,
+   "endBinding": null,
+   "lastCommittedPoint": null,
+   "startArrowhead": null,
+   "endArrowhead": null,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     28.572409330998198,
+     2.2737367544323206e-13
+    ]
+   ],
+   "frameId": null,
+   "roundness": {
+    "type": 2
+   },
+   "created": null,
+   "polygon": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "line",
+   "version": 628,
+   "versionNonce": 1561111000,
+   "isDeleted": false,
+   "id": "38703800149e259b5d58",
+   "fillStyle": "cross-hatch",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "angle": 0,
+   "x": 1254.3479753329775,
+   "y": 1384.099748443564,
+   "strokeColor": "#000000",
+   "backgroundColor": "#ced4da",
+   "width": 28.572409330998198,
+   "height": 2.2737367544323206e-13,
+   "seed": 204892599,
+   "groupIds": [
+    "a72991b9e8c147437abe"
+   ],
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "startBinding": null,
+   "endBinding": null,
+   "lastCommittedPoint": null,
+   "startArrowhead": null,
+   "endArrowhead": null,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     28.572409330998198,
+     2.2737367544323206e-13
+    ]
+   ],
+   "frameId": null,
+   "roundness": {
+    "type": 2
+   },
+   "created": null,
+   "polygon": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "line",
+   "version": 610,
+   "versionNonce": 1187872680,
+   "isDeleted": false,
+   "id": "325b55dd785729763a12",
+   "fillStyle": "cross-hatch",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "angle": 0,
+   "x": 1254.3170899992383,
+   "y": 1390.5035462211733,
+   "strokeColor": "#000000",
+   "backgroundColor": "#ced4da",
+   "width": 28.572409330998198,
+   "height": 2.2737367544323206e-13,
+   "seed": 987848505,
+   "groupIds": [
+    "a72991b9e8c147437abe"
+   ],
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "startBinding": null,
+   "endBinding": null,
+   "lastCommittedPoint": null,
+   "startArrowhead": null,
+   "endArrowhead": null,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     28.572409330998198,
+     2.2737367544323206e-13
+    ]
+   ],
+   "frameId": null,
+   "roundness": {
+    "type": 2
+   },
+   "created": null,
+   "polygon": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "line",
+   "version": 614,
+   "versionNonce": 1988734680,
+   "isDeleted": false,
+   "id": "9fc2d0a17b8f2ab53451",
+   "fillStyle": "cross-hatch",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "angle": 0,
+   "x": 1254.3170899992383,
+   "y": 1396.9073439987822,
+   "strokeColor": "#000000",
+   "backgroundColor": "#ced4da",
+   "width": 28.572409330998198,
+   "height": 2.2737367544323206e-13,
+   "seed": 769157465,
+   "groupIds": [
+    "a72991b9e8c147437abe"
+   ],
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "startBinding": null,
+   "endBinding": null,
+   "lastCommittedPoint": null,
+   "startArrowhead": null,
+   "endArrowhead": null,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     28.572409330998198,
+     2.2737367544323206e-13
+    ]
+   ],
+   "frameId": null,
+   "roundness": {
+    "type": 2
+   },
+   "created": null,
+   "polygon": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "551fd8f9a2c68e45ca04",
+   "x": 1480,
+   "y": 1810,
+   "width": 700,
+   "height": 190,
+   "angle": 0,
+   "strokeColor": "#c92a2a",
+   "backgroundColor": "#fff5f5",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 372587780,
+   "version": 1,
+   "versionNonce": 1700113407,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "f26149edbe4c5ce666c1"
+    }
+   ],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "text",
+   "id": "f26149edbe4c5ce666c1",
+   "x": 1492,
+   "y": 1852.5,
+   "width": 676,
+   "height": 105.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 364725392,
+   "version": 1,
+   "versionNonce": 682281554,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "text": "Falha na entrega (o savepoint desfaz o que ela fez)\n\nattempts + 1 e last_error; tenta de novo no próximo relay\nao chegar a MAX_ATTEMPTS = 10: failed_at = now() → mensagem posta de lado\nalerta: outbox_messages.failed_at IS NOT NULL\nlaravel outbox:retry [--id <uuid>] zera attempts e reenfileira",
+   "originalText": "Falha na entrega (o savepoint desfaz o que ela fez)\n\nattempts + 1 e last_error; tenta de novo no próximo relay\nao chegar a MAX_ATTEMPTS = 10: failed_at = now() → mensagem posta de lado\nalerta: outbox_messages.failed_at IS NOT NULL\nlaravel outbox:retry [--id <uuid>] zera attempts e reenfileira",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "containerId": "551fd8f9a2c68e45ca04",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "arrow",
+   "id": "070d710920859634fe3c",
+   "x": 1645.0,
+   "y": 1724,
+   "width": 0.0,
+   "height": 82,
+   "angle": 0,
+   "strokeColor": "#c92a2a",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 649187325,
+   "version": 1,
+   "versionNonce": 1998679711,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "points": [
+    [
+     0.0,
+     0
+    ],
+    [
+     0.0,
+     82
+    ]
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "startArrowhead": null,
+   "endArrowhead": "arrow",
+   "lastCommittedPoint": null,
+   "elbowed": false
+  },
+  {
+   "type": "text",
+   "id": "9c9011ef256badf9a7e6",
+   "x": 1659.4,
+   "y": 1746.875,
+   "width": 31.2,
+   "height": 16.25,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 2037347502,
+   "version": 1,
+   "versionNonce": 1504988819,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "text": "erro",
+   "originalText": "erro",
+   "fontSize": 13,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "containerId": null,
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "rectangle",
+   "id": "2188287e8c5c715f8c74",
+   "x": 0,
+   "y": 1810,
+   "width": 700,
+   "height": 190,
+   "angle": 0,
+   "strokeColor": "#e8590c",
+   "backgroundColor": "#fff4e6",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 91898035,
+   "version": 1,
+   "versionNonce": 61172930,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "a6511445b9f3635cf88c"
+    }
+   ],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "text",
+   "id": "a6511445b9f3635cf88c",
+   "x": 12,
+   "y": 1852.5,
+   "width": 676,
+   "height": 105.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 441402618,
+   "version": 1,
+   "versionNonce": 598077321,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "text": "Entrega no contexto dono — hoje\n\nchange_management::deliver só registra log:\n\"change_management event delivered\"\nnenhum job, e-mail ou broadcast ainda\n(é aqui que nasceriam: dispatch de jobs/eventos do próprio contexto)",
+   "originalText": "Entrega no contexto dono — hoje\n\nchange_management::deliver só registra log:\n\"change_management event delivered\"\nnenhum job, e-mail ou broadcast ainda\n(é aqui que nasceriam: dispatch de jobs/eventos do próprio contexto)",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "containerId": "2188287e8c5c715f8c74",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "rectangle",
+   "id": "31dec4f4df2a8b79fc8e",
+   "x": 740,
+   "y": 1810,
+   "width": 700,
+   "height": 190,
+   "angle": 0,
+   "strokeColor": "#e8590c",
+   "backgroundColor": "#fff4e6",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 906419965,
+   "version": 1,
+   "versionNonce": 120232147,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "804c25d64affdcd13678"
+    }
+   ],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "text",
+   "id": "804c25d64affdcd13678",
+   "x": 752,
+   "y": 1852.5,
+   "width": 676,
+   "height": 105.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 1033108813,
+   "version": 1,
+   "versionNonce": 1400113411,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "text": "Consumo por outros contextos — hoje: nenhum\n\nregistry::consume não tem consumidores (Ok)\nquando houver (cleanstack g consumer <ctx> --on <ctx>.<evento>):\nconsumers.rs lê o payload com tipo próprio (anticorrupção)\ne despacha um job que roda um caso de uso como Actor::system()",
+   "originalText": "Consumo por outros contextos — hoje: nenhum\n\nregistry::consume não tem consumidores (Ok)\nquando houver (cleanstack g consumer <ctx> --on <ctx>.<evento>):\nconsumers.rs lê o payload com tipo próprio (anticorrupção)\ne despacha um job que roda um caso de uso como Actor::system()",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "containerId": "31dec4f4df2a8b79fc8e",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "arrow",
+   "id": "d58dcdb46b4468068b5a",
+   "x": 1530,
+   "y": 1724,
+   "width": 1200,
+   "height": 82,
+   "angle": 0,
+   "strokeColor": "#e8590c",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 562957180,
+   "version": 1,
+   "versionNonce": 261582917,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     24
+    ],
+    [
+     -1200,
+     24
+    ],
+    [
+     -1200,
+     82
+    ]
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "startArrowhead": null,
+   "endArrowhead": "arrow",
+   "lastCommittedPoint": null,
+   "elbowed": false
+  },
+  {
+   "type": "text",
+   "id": "e5cfedfa5a9196f0bd6b",
+   "x": 507.7,
+   "y": 1727.875,
+   "width": 54.6,
+   "height": 16.25,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 1967786446,
+   "version": 1,
+   "versionNonce": 1806584668,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "text": "entrega",
+   "originalText": "entrega",
+   "fontSize": 13,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "containerId": null,
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "arrow",
+   "id": "806c10b5e0cfab4ceaef",
+   "x": 1590,
+   "y": 1724,
+   "width": 315.0,
+   "height": 82,
+   "angle": 0,
+   "strokeColor": "#e8590c",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 561623934,
+   "version": 1,
+   "versionNonce": 652132316,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     54
+    ],
+    [
+     -315.0,
+     54
+    ],
+    [
+     -315.0,
+     82
+    ]
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "startArrowhead": null,
+   "endArrowhead": "arrow",
+   "lastCommittedPoint": null,
+   "elbowed": false
+  },
+  {
+   "type": "text",
+   "id": "df70301704c9d78d82b3",
+   "x": 1297.7,
+   "y": 1783.875,
+   "width": 54.6,
+   "height": 16.25,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 1890322093,
+   "version": 1,
+   "versionNonce": 786442398,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "text": "consumo",
+   "originalText": "consumo",
+   "fontSize": 13,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "containerId": null,
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "rectangle",
+   "id": "cc966f46c6aa7d550101",
+   "x": 0.0,
+   "y": 2060,
+   "width": 520.0,
+   "height": 300,
+   "angle": 0,
+   "strokeColor": "#6741d9",
+   "backgroundColor": "#f3f0ff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 643396776,
+   "version": 1,
+   "versionNonce": 740223520,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "b9a6442e9e7d6b377936"
+    }
+   ],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "text",
+   "id": "b9a6442e9e7d6b377936",
+   "x": 12.0,
+   "y": 2113.75,
+   "width": 496.0,
+   "height": 192.5,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 516841822,
+   "version": 1,
+   "versionNonce": 265236939,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "text": "Inbox (idempotência do consumo)\n\na entrega é \"pelo menos uma vez\":\num consumidor pode receber a mesma\nmensagem duas vezes\n\ninbox::once(consumer, message_id, …)\nINSERT OR IGNORE em inbox_messages\nna mesma transação do trabalho:\njá processada → pula\nfalhou → o registro volta no rollback",
+   "originalText": "Inbox (idempotência do consumo)\n\na entrega é \"pelo menos uma vez\":\num consumidor pode receber a mesma\nmensagem duas vezes\n\ninbox::once(consumer, message_id, …)\nINSERT OR IGNORE em inbox_messages\nna mesma transação do trabalho:\njá processada → pula\nfalhou → o registro volta no rollback",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "containerId": "cc966f46c6aa7d550101",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "rectangle",
+   "id": "87ddaeb784b28054aead",
+   "x": 550.0,
+   "y": 2060,
+   "width": 520.0,
+   "height": 300,
+   "angle": 0,
+   "strokeColor": "#1971c2",
+   "backgroundColor": "#e7f5ff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 2072265938,
+   "version": 1,
+   "versionNonce": 455736474,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "3f9d52f90e8bec948f6f"
+    }
+   ],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "text",
+   "id": "3f9d52f90e8bec948f6f",
+   "x": 562.0,
+   "y": 2122.5,
+   "width": 496.0,
+   "height": 175.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 821653593,
+   "version": 1,
+   "versionNonce": 1189349777,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "text": "Scheduler (schedule:work)\n\noutbox:relay a cada minuto\n(até 500 mensagens): rede de\nsegurança para o que o job não\nentregou (worker parado, fila falhou)\n\noutbox:prune diário (--days 7):\napaga outbox já entregue e\nregistros antigos do inbox",
+   "originalText": "Scheduler (schedule:work)\n\noutbox:relay a cada minuto\n(até 500 mensagens): rede de\nsegurança para o que o job não\nentregou (worker parado, fila falhou)\n\noutbox:prune diário (--days 7):\napaga outbox já entregue e\nregistros antigos do inbox",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "containerId": "87ddaeb784b28054aead",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "rectangle",
+   "id": "81f98b521905d591c5b2",
+   "x": 1100.0,
+   "y": 2060,
+   "width": 520.0,
+   "height": 300,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#ebfbee",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1942080813,
+   "version": 1,
+   "versionNonce": 119682499,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "1038f0b5e998d0eee4dd"
+    }
+   ],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "text",
+   "id": "1038f0b5e998d0eee4dd",
+   "x": 1112.0,
+   "y": 2105.0,
+   "width": 496.0,
+   "height": 210.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 1903737355,
+   "version": 1,
+   "versionNonce": 1398499908,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "text": "Eventos publicados (contrato JSON)\n\nchange_management.gmud_created v1\nchange_management.gmud_updated v1\nchange_management.gmud_decided v1\nchange_management.gmud_removed v1\npayload: { id }\n\ntipos GmudCreatedV1 … em\ninfrastructure::change_management::\nintegration — mudar só de forma\ncompatível ou publicar a v2 ao lado",
+   "originalText": "Eventos publicados (contrato JSON)\n\nchange_management.gmud_created v1\nchange_management.gmud_updated v1\nchange_management.gmud_decided v1\nchange_management.gmud_removed v1\npayload: { id }\n\ntipos GmudCreatedV1 … em\ninfrastructure::change_management::\nintegration — mudar só de forma\ncompatível ou publicar a v2 ao lado",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "containerId": "81f98b521905d591c5b2",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "rectangle",
+   "id": "9b2bd6c0816bee06f92e",
+   "x": 1650.0,
+   "y": 2060,
+   "width": 520.0,
+   "height": 300,
+   "angle": 0,
+   "strokeColor": "#f08c00",
+   "backgroundColor": "#fff9db",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 856430244,
+   "version": 1,
+   "versionNonce": 1190502837,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "ceaf4915888564e88216"
+    }
+   ],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   }
+  },
+  {
+   "type": "text",
+   "id": "ceaf4915888564e88216",
+   "x": 1662.0,
+   "y": 2122.5,
+   "width": 496.0,
+   "height": 175.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 2053150340,
+   "version": 1,
+   "versionNonce": 1063673567,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "text": "Garantias\n\nevento nunca se perde nem sai de\numa alteração desfeita (mesma transação)\nentrega pelo menos uma vez → quem\nconsome precisa ser idempotente (inbox)\nrelays simultâneos não duplicam\n(SKIP LOCKED)\ncorrelation_id liga requisição →\nmensagem → job nos logs",
+   "originalText": "Garantias\n\nevento nunca se perde nem sai de\numa alteração desfeita (mesma transação)\nentrega pelo menos uma vez → quem\nconsome precisa ser idempotente (inbox)\nrelays simultâneos não duplicam\n(SKIP LOCKED)\ncorrelation_id liga requisição →\nmensagem → job nos logs",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "containerId": "9b2bd6c0816bee06f92e",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "text",
+   "id": "e040015ce064a11485f1",
+   "x": 0.0,
+   "y": 2380,
+   "width": 1470.0,
+   "height": 17.5,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 1114940396,
+   "version": 1,
+   "versionNonce": 870111104,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1797008951884,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "tag": "painel-eventos"
+   },
+   "text": "Tabelas (schema itgovernance): outbox_messages · inbox_messages · jobs · failed_jobs  —  comandos: laravel outbox:relay [--limit] · outbox:retry [--id] · outbox:prune [--days]",
+   "originalText": "Tabelas (schema itgovernance): outbox_messages · inbox_messages · jobs · failed_jobs  —  comandos: laravel outbox:relay [--limit] · outbox:retry [--id] · outbox:prune [--days]",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
    "autoResize": true,
    "lineHeight": 1.25
   }

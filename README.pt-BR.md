@@ -4,8 +4,10 @@
 
 Uma aplicação [Laravel for Rust](https://laravel.com/rust/docs) cujas regras de negócio vivem num
 núcleo de Clean Architecture e DDD (`core/`), criada com `cleanstack new` a partir da referência
-laravel-rust-clean. Começa com a fundação e um bounded context, `identity`
-(usuários, papéis, login); acrescente seus contextos um de cada vez.
+laravel-rust-clean. Registra as GMUDs (requisições de mudança) da TI no bounded context
+`change_management`, com auditoria de cada criação, edição, decisão do CCM e remoção.
+
+Por enquanto não há login: todos usam o ator anônimo. A autenticação virá de um Keycloak à parte.
 
 Leia [`docs/adr/`](docs/adr) para as decisões por trás do layout, [`docs/context-map.pt-BR.md`](docs/context-map.pt-BR.md)
 e [`docs/glossary.pt-BR.md`](docs/glossary.pt-BR.md) para o seu domínio, e o [`AGENTS.md`](AGENTS.md) para as convenções.
@@ -19,22 +21,22 @@ ou na extensão do VS Code). O banco de dados está descrito em [`docs/banco-de-
 
 ## Primeiros passos
 
-Requisitos: Rust 1.99+, Node.js 22+, Docker (ou seus próprios PostgreSQL e Redis) e, opcionalmente,
+Requisitos: Rust 1.99+, Node.js 22+, Docker (ou seu próprio PostgreSQL) e, opcionalmente,
 a [CLI do Laravel](https://laravel.com/rust/docs/installation) (sem ela, use `cargo run -- <comando>`).
 
 ```shell
-docker compose up -d        # PostgreSQL na 5432, Redis na 6379
+docker compose up -d postgres  # PostgreSQL na 5432
 laravel key:generate        # cria o .env a partir do .env.example com um APP_KEY novo
 npm install
 laravel migrate
-laravel db:seed             # membros de exemplo, mais o admin test@example.com / password
 laravel dev                 # servidor web, worker da fila e Vite
 ```
 
-Abra <http://localhost:8000/login> e entre com `test@example.com` / `password`. Rode
-`laravel schedule:work` em outro terminal para reenviar mensagens do outbox que ficaram para trás.
+Abra <http://localhost:8000>; a documentação da API fica em <http://localhost:8000/docs>. A fila
+usa o próprio PostgreSQL (tabela `jobs`). Rode `laravel schedule:work` em outro terminal para
+reenviar mensagens do outbox que ficaram para trás e apagar as antigas.
 
-> A senha do seed e as credenciais do `compose.yaml` são só para desenvolvimento local.
+> As credenciais do `compose.yaml` são só para desenvolvimento local.
 
 ## Fazendo a aplicação crescer
 
@@ -66,8 +68,8 @@ Os campos são `nome:tipo`: `string` (o padrão), `text`, `int`, `bool`, `date` 
 um opcional.
 
 Os nomes gerados (`create_invoice`, `delete_invoice`...) são provisórios: renomeie-os com os verbos
-do seu contexto quando o modelo ganhar linguagem própria, como o `identity` faz com `register_user` e
-`remove_user`. Depois rode `laravel migrate`, crie um contrato para o novo repositório e descreva os
+do seu contexto quando o modelo ganhar linguagem própria, como o `change_management` faz com
+`decide_gmud`. Depois rode `laravel migrate`, crie um contrato para o novo repositório e descreva os
 termos e eventos novos nas linhas que os geradores acrescentaram ao glossário e ao mapa de contextos.
 Os geradores nunca editam o código que você escreveu; depois de criar, renomear ou apagar arquivos à
 mão, rode `cleanstack sync` para refazer os dois registros da CLI (`core/infrastructure/src/registry.rs` e
@@ -84,10 +86,9 @@ npm run types:check && npm run check
 
 ## Antes de ir para produção
 
-- Troque todas as credenciais de desenvolvimento (`compose.yaml`, usuários do seed); mantenha segredos fora do repositório.
+- Troque todas as credenciais de desenvolvimento (`compose.yaml`); mantenha segredos fora do repositório.
 - Sirva por HTTPS e restrinja o CORS em `src/config/cors.rs`.
-- `laravel reverb:start` é servidor de desenvolvimento: aponte as `REVERB_*` para um serviço WebSocket
-  compatível com o protocolo Pusher, ou defina `BROADCAST_CONNECTION=log`.
+- Integre a autenticação (Keycloak) antes de expor o sistema: hoje telas e API são abertas.
 - Crie alerta para mensagens do outbox postas de lado (`outbox_messages.failed_at IS NOT NULL`); o
   `laravel outbox:retry` as envia de novo.
 - Gere a imagem com `docker build .` e rode um container por processo: servidor web (sem comando),

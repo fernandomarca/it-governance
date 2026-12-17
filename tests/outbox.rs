@@ -1,110 +1,70 @@
-use infrastructure::identity::{UserCreated, UserModel};
 use infrastructure::outbox::{self, MAX_ATTEMPTS, OutboxMessageModel};
 use laravel::model::create;
+use laravel::queue;
 use laravel::testing::prelude::*;
 use laravel::time::Timestamp;
-use laravel::{event, queue};
 use uuid::Uuid;
 
-async fn admin() -> UserModel {
-    create!(UserModel::factory().admin() { email: "admin@example.test" })
-        .await
-        .unwrap()
-}
-
-fn registration(email: &str) -> serde_json::Value {
+fn gmud(start_time: &str) -> serde_json::Value {
     json!({
-        "name": "Jane Doe",
-        "email": email,
-        "password": "a-secure-password-123",
-        "password_confirmation": "a-secure-password-123",
+        "title": "Implantação", "ticket": "GLPI 1", "change_date": "2026-11-30",
+        "start_time": start_time, "end_time": "20:00", "impacted_areas": "Financeiro",
+        "requester": "RH", "impacted_services": "ERP", "tested_in_staging": true, "owner": "TI",
+        "change_type": "normal", "reasons": "[]", "justification": "Sair da planilha",
+        "configuration_items": "ERP", "solution": "Nova rotina", "risks": "[]", "schedule": "[]",
+        "validation_plan": "[]", "communication_plan": "[]"
     })
 }
 
 #[laravel::test]
 async fn events_are_recorded_with_the_aggregate_and_delivered_after_the_commit(app: Application) {
-    let admin = admin().await;
-    let events = event::fake().only::<UserCreated>();
+    app.post("/api/gmuds").json(gmud("17:00")).await.assert_created();
 
-    app.post("/api/users")
-        .acting_as(&admin)
-        .json(registration("jane@example.com"))
-        .await
-        .assert_created();
-
-    app.assert_database_has("outbox_messages", json!({ "event_type": "identity.user_registered" }))
-        .await;
+    app.assert_database_has(
+        "outbox_messages",
+        json!({ "event_type": "change_management.gmud_created", "event_version": 1 }),
+    )
+    .await;
     app.assert_database_missing("outbox_messages", json!({ "published_at": null }))
         .await;
-    events.assert_dispatched::<UserCreated>();
 }
 
 #[laravel::test]
 async fn a_rejected_write_records_no_event(app: Application) {
-    let admin = admin().await;
-
-    app.post("/api/users")
-        .acting_as(&admin)
-        .json(registration("admin@example.test"))
+    app.post("/api/gmuds")
+        .json(gmud("5h"))
         .await
-        .assert_invalid(&["email"]);
+        .assert_invalid(&["start_time"]);
 
     app.assert_database_count("outbox_messages", 0).await;
 }
 
 #[laravel::test]
 async fn the_relay_delivers_messages_left_pending(app: Application) {
-    let admin = admin().await;
     let queue = queue::fake();
-    app.post("/api/users")
-        .acting_as(&admin)
-        .json(registration("jane@example.com"))
-        .await
-        .assert_created();
+    app.post("/api/gmuds").json(gmud("17:00")).await.assert_created();
     app.assert_database_has("outbox_messages", json!({ "published_at": null }))
         .await;
 
     drop(queue);
-    let events = event::fake().only::<UserCreated>();
-    let delivered = infrastructure::outbox::relay(10).await.unwrap();
+    let delivered = outbox::relay(10).await.unwrap();
 
     assert_eq!(delivered, 1);
     app.assert_database_missing("outbox_messages", json!({ "published_at": null }))
         .await;
-    events.assert_dispatched::<UserCreated>();
 }
 
 #[laravel::test]
 async fn messages_carry_the_requests_correlation_id(app: Application) {
-    let admin = admin().await;
-
-    app.post("/api/users")
-        .acting_as(&admin)
+    app.post("/api/gmuds")
         .header("x-request-id", "req-correlation-1")
-        .json(registration("jane@example.com"))
+        .json(gmud("17:00"))
         .await
         .assert_created()
         .assert_header("x-request-id", "req-correlation-1");
 
     app.assert_database_has("outbox_messages", json!({ "correlation_id": "req-correlation-1" }))
         .await;
-}
-
-#[laravel::test]
-async fn messages_record_the_version_of_their_contract(app: Application) {
-    let admin = admin().await;
-
-    app.post("/api/users")
-        .acting_as(&admin)
-        .json(registration("jane@example.com"))
-        .await
-        .assert_created();
-
-    app.assert_database_has(
-        "outbox_messages",
-        json!({ "event_type": "identity.user_registered", "event_version": 1 }),
-    )
-    .await;
 }
 
 async fn stored(event_type: &str, attempts: i32, published_at: Option<Timestamp>) -> OutboxMessageModel {
@@ -162,9 +122,9 @@ async fn a_failed_delivery_is_retried_until_the_limit(app: Application) {
 #[laravel::test]
 async fn pruning_deletes_only_messages_delivered_before_the_cutoff(app: Application) {
     let now: Timestamp = laravel::now().into();
-    let old = stored("identity.user_registered", 0, Some(now - 240.hours())).await;
-    let recent = stored("identity.user_registered", 0, Some(now - 24.hours())).await;
-    let pending = stored("identity.user_registered", 0, None).await;
+    let old = stored("change_management.gmud_created", 0, Some(now - 240.hours())).await;
+    let recent = stored("change_management.gmud_created", 0, Some(now - 24.hours())).await;
+    let pending = stored("change_management.gmud_created", 0, None).await;
 
     assert_eq!(outbox::prune(now - 168.hours()).await.unwrap(), 1);
 

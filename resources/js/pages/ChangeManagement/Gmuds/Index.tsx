@@ -28,7 +28,25 @@ interface Props {
 const HEAD = 'whitespace-normal';
 const CELL = 'whitespace-normal [overflow-wrap:anywhere]';
 
-function Action({ href, label, children }: { href: string; label: string; children: ReactNode }) {
+function Action({
+    href,
+    label,
+    disabled,
+    children,
+}: {
+    href: string;
+    label: string;
+    disabled?: string;
+    children: ReactNode;
+}) {
+    if (disabled) {
+        return (
+            <Button variant="ghost" size="icon" disabled aria-label={disabled} title={disabled}>
+                {children}
+            </Button>
+        );
+    }
+
     return (
         <Button variant="ghost" size="icon" asChild>
             <Link href={href} aria-label={label} title={label}>
@@ -89,7 +107,15 @@ export default function Index({ gmuds }: Props) {
                                             <Action href={`/gmuds/${gmud.id}`} label="Visualizar">
                                                 <Eye />
                                             </Action>
-                                            <Action href={`/gmuds/${gmud.id}/edit`} label="Editar">
+                                            <Action
+                                                href={`/gmuds/${gmud.id}/edit`}
+                                                label="Editar"
+                                                disabled={
+                                                    gmud.ccm_decision === 'approved'
+                                                        ? 'Aprovada: não pode mais ser editada'
+                                                        : undefined
+                                                }
+                                            >
                                                 <Pencil />
                                             </Action>
                                             <Action href={`/gmuds/${gmud.id}/decision`} label="Decisão do CCM">

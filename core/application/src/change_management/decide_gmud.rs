@@ -18,7 +18,8 @@ pub struct DecideGmudCommand {
 }
 
 /// Registra a decisão do CCM sobre uma GMUD já criada. A aprovação acontece em outro momento que
-/// a criação, por outras pessoas; por isso é um caso de uso (e uma tela) à parte.
+/// a criação, por outras pessoas; por isso é um caso de uso (e uma tela) à parte. A decisão é
+/// definitiva: uma segunda é recusada (`change_management.gmud_already_decided`, `409`).
 pub struct DecideGmud<R, A, P, U> {
     gmuds: R,
     audit: A,
@@ -56,7 +57,7 @@ impl<R: GmudRepository, A: GmudAuditLog, P: EventPublisher<GmudEvent>, U: UnitOf
                     return Err(ApplicationError::Conflict);
                 }
 
-                gmud.decide(decision, decided_by, notes);
+                gmud.decide(decision, decided_by, notes)?;
                 let version = self.gmuds.save(&gmud).await?;
                 self.audit
                     .record(GmudAuditRecord {
@@ -131,5 +132,23 @@ mod tests {
         );
         assert!(matches!(stale, Err(ApplicationError::Conflict)));
         assert!(matches!(missing, Err(ApplicationError::NotFound)));
+    }
+
+    #[tokio::test]
+    async fn a_decided_gmud_cannot_be_decided_again() {
+        let (gmuds, id) = stored_gmud().await;
+        let audit = InMemoryGmudAudit::default();
+        let decide = DecideGmud::new(
+            gmuds,
+            audit.clone(),
+            RecordedEvents::default(),
+            InlineTransaction::default(),
+        );
+        decide.execute(&member(), command(id, "approved", None)).await.unwrap();
+
+        let again = decide.execute(&member(), command(id, "rejected", None)).await;
+
+        assert_eq!(again.unwrap_err().code(), "change_management.gmud_already_decided");
+        assert_eq!(audit.operations(id), ["decided"]);
     }
 }

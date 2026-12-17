@@ -1,12 +1,8 @@
-use laravel::config::queue::{Queue, RedisQueue};
+use laravel::config::queue::Queue;
 use laravel::config::{self, Env};
-use laravel::prelude::*;
 
+/// A fila usa o banco (`QUEUE_CONNECTION=database`, tabela `jobs`): sem Redis.
 #[config::section]
 fn queue(env: &Env) -> Queue {
-    let mut queue = Queue::from_env(env);
-
-    queue.add_connection("redis", RedisQueue::from_env(env).block_for(5.seconds()));
-
-    queue
+    Queue::from_env(env)
 }

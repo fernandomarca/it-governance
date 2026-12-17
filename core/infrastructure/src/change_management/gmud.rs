@@ -49,13 +49,27 @@ pub struct GmudModel {
     pub version: i64,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
+    /// Remoção lógica: preenchida quando a GMUD é removida; a linha continua no banco.
+    pub deleted_at: Option<Timestamp>,
 }
 
+impl GmudModel {
+    /// A GMUD não removida com este id.
+    async fn active(id: uuid::Uuid) -> laravel::Result<Option<Self>> {
+        Self::query()
+            .filter(Self::id.eq(id) & Self::deleted_at.is_null())
+            .first()
+            .await
+    }
+}
+
+/// GMUDs removidas logicamente (`deleted_at` preenchido) não são encontradas, alteradas nem
+/// listadas.
 pub struct LaravelGmudRepository;
 
 impl GmudRepository for LaravelGmudRepository {
     async fn find(&self, id: GmudId) -> Result<Option<Gmud>> {
-        let Some(model) = GmudModel::find(id.value()).await.map_err(infrastructure)? else {
+        let Some(model) = GmudModel::active(id.value()).await.map_err(infrastructure)? else {
             return Ok(None);
         };
 
@@ -106,7 +120,11 @@ impl GmudRepository for LaravelGmudRepository {
         let stored = gmud.version() as i64;
         let updated = update!(
             GmudModel::query()
-                .filter(GmudModel::id.eq(gmud.id().value()) & GmudModel::version.eq(stored)) {
+                .filter(
+                    GmudModel::id.eq(gmud.id().value())
+                        & GmudModel::version.eq(stored)
+                        & GmudModel::deleted_at.is_null()
+                ) {
                 number: gmud.number().as_str(), title: gmud.title().as_str(), ticket: gmud.ticket().as_str(), change_date: gmud.change_date(), start_time: gmud.start_time().as_str(), end_time: gmud.end_time().as_str(), estimated_duration: gmud.estimated_duration().map(|value| value.as_str().to_owned()), impacted_areas: gmud.impacted_areas(), requester: gmud.requester().as_str(), business_approver: gmud.business_approver().map(|value| value.as_str().to_owned()), impacted_services: gmud.impacted_services(), tested_in_staging: gmud.tested_in_staging(), staging_evidence: gmud.staging_evidence().map(str::to_owned), tested_by: gmud.tested_by().map(str::to_owned), owner: gmud.owner().as_str(), owner_email: gmud.owner_email().map(|value| value.as_str().to_owned()), change_type: gmud.change_type().as_str(), reasons: gmud.reasons(), justification: gmud.justification(), configuration_items: gmud.configuration_items(), solution: gmud.solution(), risks: gmud.risks(), schedule: gmud.schedule(), validation_plan: gmud.validation_plan(), communication_plan: gmud.communication_plan(), execution_evidence: gmud.execution_evidence().map(str::to_owned), ccm_decision: gmud.ccm_decision().map(|value| value.as_str().to_owned()), ccm_decided_by: gmud.ccm_decided_by().map(|value| value.as_str().to_owned()), ccm_notes: gmud.ccm_notes().map(str::to_owned),
                 version: stored + 1,
             }
@@ -121,12 +139,20 @@ impl GmudRepository for LaravelGmudRepository {
         Ok(gmud.version() + 1)
     }
 
+    /// Remoção lógica: marca `deleted_at` em vez de apagar a linha.
     async fn remove(&self, gmud: &Gmud) -> Result<()> {
-        let deleted = GmudModel::query()
-            .filter(GmudModel::id.eq(gmud.id().value()) & GmudModel::version.eq(gmud.version() as i64))
-            .delete()
-            .await
-            .map_err(infrastructure)?;
+        let deleted = update!(
+            GmudModel::query()
+                .filter(
+                    GmudModel::id.eq(gmud.id().value())
+                        & GmudModel::version.eq(gmud.version() as i64)
+                        & GmudModel::deleted_at.is_null()
+                ) {
+                deleted_at: laravel::now(),
+            }
+        )
+        .await
+        .map_err(infrastructure)?;
 
         if deleted == 0 {
             return Err(stale_or_missing(gmud.id()).await);
@@ -185,7 +211,7 @@ fn details(model: &GmudModel) -> Result<GmudDetails> {
 
 /// Why a write guarded by the version touched nothing: someone saved it meanwhile, or it is gone.
 async fn stale_or_missing(id: GmudId) -> ApplicationError {
-    match GmudModel::find(id.value()).await {
+    match GmudModel::active(id.value()).await {
         Ok(Some(_)) => ApplicationError::Conflict,
         Ok(None) => ApplicationError::NotFound,
         Err(error) => infrastructure(error),
@@ -197,6 +223,7 @@ pub struct LaravelGmudQueries;
 impl GmudQueries for LaravelGmudQueries {
     async fn list(&self, page: u64, per_page: u64) -> Result<Page<GmudOutput>> {
         let paginator = GmudModel::query()
+            .filter(GmudModel::deleted_at.is_null())
             .order_by(GmudModel::created_at.desc())
             .order_by(GmudModel::id.desc())
             .paginate(per_page)

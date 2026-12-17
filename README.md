@@ -4,8 +4,11 @@
 
 A [Laravel for Rust](https://laravel.com/rust/docs) application whose business rules live in a
 Clean Architecture and DDD core (`core/`), created with `cleanstack new` from the
-laravel-rust-clean reference. It starts with the foundation and one bounded
-context, `identity` (users, roles, sign-in); add your own contexts one at a time.
+laravel-rust-clean reference. It records IT change requests (GMUDs) in the `change_management`
+bounded context, auditing every creation, edit, CCM decision and removal.
+
+There is no sign-in for now: everyone acts as the anonymous actor. Authentication will come from a
+separate Keycloak.
 
 Read [`docs/adr/`](docs/adr) for the decisions behind the layout, [`docs/context-map.md`](docs/context-map.md)
 and [`docs/glossary.md`](docs/glossary.md) for your domain, and [`AGENTS.md`](AGENTS.md) for the conventions.
@@ -19,22 +22,22 @@ or with the VS Code extension). The database is described (in Portuguese) in [`d
 
 ## Getting started
 
-Requirements: Rust 1.99+, Node.js 22+, Docker (or your own PostgreSQL and Redis), and optionally the
+Requirements: Rust 1.99+, Node.js 22+, Docker (or your own PostgreSQL), and optionally the
 [Laravel CLI](https://laravel.com/rust/docs/installation) (otherwise use `cargo run -- <command>`).
 
 ```shell
-docker compose up -d        # PostgreSQL on 5432, Redis on 6379
+docker compose up -d postgres  # PostgreSQL on 5432
 laravel key:generate        # creates .env from .env.example with a fresh APP_KEY
 npm install
 laravel migrate
-laravel db:seed             # sample members, plus the admin test@example.com / password
 laravel dev                 # web server, queue worker and Vite
 ```
 
-Open <http://localhost:8000/login> and sign in with `test@example.com` / `password`. Run
-`laravel schedule:work` in another terminal to relay outbox messages left behind.
+Open <http://localhost:8000>; the API docs are at <http://localhost:8000/docs>. The queue uses
+PostgreSQL itself (`jobs` table). Run `laravel schedule:work` in another terminal to relay outbox
+messages left behind and prune old ones.
 
-> The seeded password and the credentials in `compose.yaml` are for local development only.
+> The credentials in `compose.yaml` are for local development only.
 
 ## Growing the application
 
@@ -66,8 +69,8 @@ Fields are `name:type`: `string` (the default), `text`, `int`, `bool`, `date` or
 for an optional one.
 
 Generated names (`create_invoice`, `delete_invoice`...) are placeholders: rename them to your
-context's verbs as the model gains its language, as `identity` does with `register_user` and
-`remove_user`. Then run `laravel migrate`, add a contract for the new repository, and describe the
+context's verbs as the model gains its language, as `change_management` does with
+`decide_gmud`. Then run `laravel migrate`, add a contract for the new repository, and describe the
 new terms and events in the rows the generators added to the glossary and the context map.
 Generators never edit code you wrote; after adding, renaming or removing files by hand, run
 `cleanstack sync` to rewrite the two registries the CLI owns (`core/infrastructure/src/registry.rs` and
@@ -84,10 +87,9 @@ npm run types:check && npm run check
 
 ## Before production
 
-- Replace every development credential (`compose.yaml`, seeded users); keep secrets out of the repository.
+- Replace every development credential (`compose.yaml`); keep secrets out of the repository.
 - Serve over HTTPS and restrict CORS in `src/config/cors.rs`.
-- `laravel reverb:start` is a development server: point `REVERB_*` at a WebSocket service that speaks
-  the Pusher protocol, or set `BROADCAST_CONNECTION=log`.
+- Integrate authentication (Keycloak) before exposing the system: pages and API are open today.
 - Alert on set-aside outbox messages (`outbox_messages.failed_at IS NOT NULL`); `laravel outbox:retry`
   sends them again.
 - Build with `docker build .` and run one container per process: the web server (no command),

@@ -436,6 +436,10 @@ pub enum GmudError {
     InvalidCcmDecision,
     #[error("Informe quem registrou a decisão do CCM (até 255 caracteres).")]
     InvalidCcmDecidedBy,
+    #[error("A decisão do CCM já foi registrada e é definitiva.")]
+    AlreadyDecided,
+    #[error("A GMUD foi aprovada pelo CCM e não pode mais ser editada.")]
+    ApprovedIsLocked,
 }
 
 impl DomainRule for GmudError {
@@ -454,6 +458,8 @@ impl DomainRule for GmudError {
             Self::InvalidChangeType => "change_management.invalid_gmud_change_type",
             Self::InvalidCcmDecision => "change_management.invalid_gmud_ccm_decision",
             Self::InvalidCcmDecidedBy => "change_management.invalid_gmud_ccm_decided_by",
+            Self::AlreadyDecided => "change_management.gmud_already_decided",
+            Self::ApprovedIsLocked => "change_management.gmud_approved_locked",
         }
     }
 
@@ -478,8 +484,18 @@ impl DomainRule for GmudError {
             Self::InvalidCcmDecidedBy => RuleKind::InvalidInput {
                 field: "ccm_decided_by",
             },
+            Self::AlreadyDecided | Self::ApprovedIsLocked => RuleKind::Conflict,
         }
     }
+}
+
+/// O que uma edição fez com a GMUD.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum GmudRevision {
+    /// Edição de uma GMUD que aguarda o CCM.
+    Edited,
+    /// Edição de uma GMUD rejeitada: volta a aguardar uma nova avaliação do CCM.
+    Resubmitted,
 }
 
 /// The gmud aggregate root. `version` counts stored changes for optimistic concurrency.
@@ -510,27 +526,52 @@ impl Gmud {
         }
     }
 
-    /// Altera o conteúdo da GMUD. O número e a decisão do CCM não mudam por edição: o número é
-    /// atribuído na criação e a decisão só muda por `decide`.
-    pub fn update(&mut self, mut details: GmudDetails) {
+    /// Altera o conteúdo da GMUD; o número nunca muda.
+    ///
+    /// - aguardando: edição comum, sem decisão;
+    /// - aprovada: travada, a edição é recusada;
+    /// - rejeitada: a edição a reenvia ao CCM: a decisão anterior é limpa e ela volta a aguardar
+    ///   uma nova avaliação.
+    pub fn update(&mut self, mut details: GmudDetails) -> Result<GmudRevision, GmudError> {
+        let revision = match self.details.ccm_decision.as_ref().map(GmudCcmDecision::as_str) {
+            Some("approved") => return Err(GmudError::ApprovedIsLocked),
+            Some(_) => GmudRevision::Resubmitted,
+            None => GmudRevision::Edited,
+        };
+
         details.number = self.details.number.clone();
-        details.ccm_decision = self.details.ccm_decision.clone();
-        details.ccm_decided_by = self.details.ccm_decided_by.clone();
-        details.ccm_notes = self.details.ccm_notes.clone();
+        details.ccm_decision = None;
+        details.ccm_decided_by = None;
+        details.ccm_notes = None;
         self.details = details;
         self.events.push(GmudEvent::Updated { id: self.id });
+
+        Ok(revision)
     }
 
     /// Registra a decisão do CCM, tomada em outro momento que a criação e por outras pessoas.
-    /// Uma nova decisão substitui a anterior; a auditoria guarda cada uma.
-    pub fn decide(&mut self, decision: GmudCcmDecision, decided_by: GmudCcmDecidedBy, notes: Option<String>) {
+    /// A decisão é definitiva: de "aguardando" a GMUD vai uma única vez para aprovada ou
+    /// rejeitada, e não muda mais.
+    pub fn decide(
+        &mut self,
+        decision: GmudCcmDecision,
+        decided_by: GmudCcmDecidedBy,
+        notes: Option<String>,
+    ) -> Result<(), GmudError> {
+        if self.details.ccm_decision.is_some() {
+            return Err(GmudError::AlreadyDecided);
+        }
+
         self.details.ccm_decision = Some(decision);
         self.details.ccm_decided_by = Some(decided_by);
         self.details.ccm_notes = notes;
         self.events.push(GmudEvent::Decided { id: self.id });
+
+        Ok(())
     }
 
-    /// Records the removal; the repository deletes the stored gmud.
+    /// Registra a remoção. A remoção é lógica: o repositório marca a GMUD como removida e ela
+    /// deixa de aparecer, mas a linha continua no banco.
     pub fn remove(&mut self) {
         self.events.push(GmudEvent::Removed { id: self.id });
     }
@@ -748,7 +789,7 @@ mod tests {
     }
 
     #[test]
-    fn updating_keeps_the_number_and_the_ccm_decision_and_is_announced() {
+    fn editing_a_pending_gmud_keeps_its_number_and_is_announced() {
         let id = GmudId::new(Uuid::from_u128(1));
         let mut gmud = Gmud::restore(
             id,
@@ -779,9 +820,9 @@ mod tests {
                 validation_plan: "Example text".to_owned(),
                 communication_plan: "Example text".to_owned(),
                 execution_evidence: Some("Example text".to_owned()),
-                ccm_decision: Some(GmudCcmDecision::parse("approved").unwrap()),
-                ccm_decided_by: Some(GmudCcmDecidedBy::parse("Example").unwrap()),
-                ccm_notes: Some("Example text".to_owned()),
+                ccm_decision: None,
+                ccm_decided_by: None,
+                ccm_notes: None,
             },
             1,
         );
@@ -817,12 +858,12 @@ mod tests {
             ccm_notes: Some("Changed text".to_owned()),
         };
 
-        gmud.update(changed.clone());
+        assert_eq!(gmud.update(changed.clone()), Ok(GmudRevision::Edited));
         gmud.remove();
 
         assert_eq!(gmud.title(), &changed.title);
         assert_eq!(gmud.number().as_str(), "GMUD-2026-0123456789ab");
-        assert_eq!(gmud.ccm_decision().map(GmudCcmDecision::as_str), Some("approved"));
+        assert_eq!(gmud.ccm_decision(), None, "a edição não traz decisão do CCM");
         assert_eq!(
             gmud.pull_events(),
             [GmudEvent::Updated { id }, GmudEvent::Removed { id }]
@@ -856,13 +897,20 @@ mod tests {
     #[test]
     fn the_ccm_decision_is_recorded_and_announced() {
         let id = GmudId::new(Uuid::from_u128(1));
-        let mut gmud = Gmud::restore(id, example(), 1);
+        let pending = GmudDetails {
+            ccm_decision: None,
+            ccm_decided_by: None,
+            ccm_notes: None,
+            ..example()
+        };
+        let mut gmud = Gmud::restore(id, pending, 1);
 
         gmud.decide(
             GmudCcmDecision::parse("rejected").unwrap(),
             GmudCcmDecidedBy::parse("Comitê de mudanças").unwrap(),
             Some("Rever o plano de retorno".to_owned()),
-        );
+        )
+        .unwrap();
 
         assert_eq!(gmud.ccm_decision().map(GmudCcmDecision::as_str), Some("rejected"));
         assert_eq!(gmud.ccm_notes(), Some("Rever o plano de retorno"));
@@ -896,5 +944,53 @@ mod tests {
                 "{wrong}"
             );
         }
+    }
+
+    #[test]
+    fn the_ccm_decision_is_final() {
+        let id = GmudId::new(Uuid::from_u128(1));
+        let mut approved = Gmud::restore(id, example(), 1);
+
+        let again = approved.decide(
+            GmudCcmDecision::parse("rejected").unwrap(),
+            GmudCcmDecidedBy::parse("Comitê").unwrap(),
+            None,
+        );
+
+        assert_eq!(again, Err(GmudError::AlreadyDecided));
+        assert_eq!(approved.ccm_decision().map(GmudCcmDecision::as_str), Some("approved"));
+        assert!(approved.pull_events().is_empty());
+        assert_eq!(GmudError::AlreadyDecided.kind(), RuleKind::Conflict);
+    }
+
+    #[test]
+    fn an_approved_gmud_cannot_be_edited() {
+        let mut approved = Gmud::restore(GmudId::new(Uuid::from_u128(1)), example(), 1);
+
+        assert_eq!(approved.update(example()), Err(GmudError::ApprovedIsLocked));
+        assert!(approved.pull_events().is_empty());
+    }
+
+    #[test]
+    fn editing_a_rejected_gmud_sends_it_back_to_the_ccm() {
+        let id = GmudId::new(Uuid::from_u128(1));
+        let rejected = GmudDetails {
+            ccm_decision: Some(GmudCcmDecision::parse("rejected").unwrap()),
+            ..example()
+        };
+        let mut gmud = Gmud::restore(id, rejected, 3);
+
+        assert_eq!(gmud.update(example()), Ok(GmudRevision::Resubmitted));
+
+        assert_eq!(gmud.ccm_decision(), None);
+        assert_eq!(gmud.ccm_decided_by(), None);
+        assert_eq!(gmud.ccm_notes(), None);
+        assert_eq!(gmud.pull_events(), [GmudEvent::Updated { id }]);
+        gmud.decide(
+            GmudCcmDecision::parse("approved").unwrap(),
+            GmudCcmDecidedBy::parse("Comitê").unwrap(),
+            None,
+        )
+        .expect("nova avaliação do CCM");
     }
 }

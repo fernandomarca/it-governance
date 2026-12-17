@@ -6,8 +6,7 @@
 use std::collections::BTreeMap;
 
 use serde::Serialize;
-use utoipa::openapi::security::{HttpAuthScheme, HttpBuilder, SecurityScheme};
-use utoipa::{Modify, OpenApi, ToSchema};
+use utoipa::{OpenApi, ToSchema};
 
 use crate::http::handlers::api;
 
@@ -16,32 +15,17 @@ pub fn document() -> utoipa::openapi::OpenApi {
     crate::http::registry::merge_api_docs(ApiDoc::openapi())
 }
 
-/// The operations that belong to no bounded context: the API's version and its tokens.
+/// The operations that belong to no bounded context. Sem autenticação por enquanto: ela virá de
+/// um Keycloak à parte.
 #[derive(OpenApi)]
 #[openapi(
     info(
-        title = "Clean Architecture API",
-        description = "Bearer tokens come from `POST /api/tokens`."
+        title = "IT Governance API",
+        description = "GMUDs (requisições de mudança). Sem autenticação por enquanto."
     ),
-    paths(api::version::show, api::tokens::store, api::tokens::destroy),
-    modifiers(&BearerToken),
-    tags((name = "tokens", description = "Issuing and revoking API tokens"))
+    paths(api::version::show)
 )]
 pub struct ApiDoc;
-
-struct BearerToken;
-
-impl Modify for BearerToken {
-    fn modify(&self, openapi: &mut utoipa::openapi::OpenApi) {
-        openapi
-            .components
-            .get_or_insert_with(Default::default)
-            .add_security_scheme(
-                "bearer",
-                SecurityScheme::Http(HttpBuilder::new().scheme(HttpAuthScheme::Bearer).build()),
-            );
-    }
-}
 
 /// The framework's paginator, as it serializes to JSON.
 #[derive(Serialize, ToSchema)]
@@ -70,14 +54,8 @@ pub struct PaginationLink {
     pub active: bool,
 }
 
-/// The framework's JSON error body, as for `401`, `403`, `404` and `429`.
-#[derive(Serialize, ToSchema)]
-pub struct ErrorResponse {
-    pub message: String,
-}
-
 /// A use case error that is not about one input field (`403`, `404`, `409`). `code` is stable
-/// across releases, such as `identity.cannot_remove_self`; `message` is for humans.
+/// across releases, such as `conflict.stale_version`; `message` is for humans.
 #[derive(Serialize, ToSchema)]
 pub struct CodedErrorResponse {
     pub message: String,

@@ -1,8 +1,6 @@
 use std::collections::BTreeSet;
 
 use app::http::openapi;
-use infrastructure::identity::UserModel;
-use laravel::model::create;
 use laravel::testing::prelude::*;
 
 const DOCUMENTED_METHODS: [&str; 5] = ["get", "post", "put", "patch", "delete"];
@@ -77,39 +75,29 @@ fn every_operation_has_a_unique_id() {
 }
 
 #[test]
-fn the_spec_describes_bearer_authentication() {
+fn the_spec_describes_the_gmud_api_without_authentication() {
     let spec = serde_json::to_value(openapi::document()).unwrap();
 
-    assert_eq!(spec["components"]["securitySchemes"]["bearer"]["scheme"], "bearer");
+    assert!(
+        spec["components"]["securitySchemes"].is_null(),
+        "sem autenticação por enquanto"
+    );
     assert_eq!(
-        spec["paths"]["/api/users"]["post"]["responses"]["201"]["content"]["application/json"]["schema"]["$ref"],
-        "#/components/schemas/UserOutput"
+        spec["paths"]["/api/gmuds"]["post"]["responses"]["201"]["content"]["application/json"]["schema"]["$ref"],
+        "#/components/schemas/GmudOutput"
     );
 }
 
 #[laravel::test]
-async fn the_swagger_ui_is_served_to_signed_in_users(app: Application) {
-    let user = create!(UserModel::factory() { email: "docs@example.test" })
-        .await
-        .unwrap();
-
+async fn the_swagger_ui_is_served_without_signing_in(app: Application) {
+    app.get("/docs/openapi.json").await.assert_ok();
     app.get("/docs/index.html")
-        .acting_as(&user)
         .await
         .assert_ok()
         .assert_header("content-type", "text/html");
-
     app.get("/docs/swagger-initializer.js")
-        .acting_as(&user)
         .await
         .assert_ok()
         .assert_see("/docs/openapi.json");
-
-    app.get("/docs/nao-existe.js").acting_as(&user).await.assert_not_found();
-}
-
-#[laravel::test]
-async fn guests_cannot_read_the_docs(app: Application) {
-    app.get("/docs/openapi.json").await.assert_redirect_to("/login");
-    app.get("/docs/index.html").await.assert_redirect_to("/login");
+    app.get("/docs/nao-existe.js").await.assert_not_found();
 }

@@ -7,6 +7,8 @@ use uuid::Uuid;
 pub enum GmudOperation {
     Created,
     Updated,
+    /// Edição de uma GMUD rejeitada, que volta a aguardar o CCM.
+    Resubmitted,
     Decided,
     Deleted,
 }
@@ -16,6 +18,7 @@ impl GmudOperation {
         match self {
             Self::Created => "created",
             Self::Updated => "updated",
+            Self::Resubmitted => "resubmitted",
             Self::Decided => "decided",
             Self::Deleted => "deleted",
         }
@@ -37,7 +40,7 @@ pub struct GmudAuditRecord {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, ToSchema)]
 pub struct GmudHistoryEntry {
     pub id: i64,
-    /// `created`, `updated`, `decided` ou `deleted`.
+    /// `created`, `updated`, `resubmitted`, `decided` ou `deleted`.
     pub operation: String,
     pub version: u64,
     /// O usuário do banco que fez a alteração.

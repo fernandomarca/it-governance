@@ -4,14 +4,14 @@
 
 ```mermaid
 flowchart LR
-    subgraph Identity["identity"]
-        U[User · Role]
+    subgraph ChangeManagement["change_management"]
+        G[Gmud · auditoria]
     end
     subgraph Shared["shared kernel"]
         R[DomainRule · RuleKind]
     end
-    Identity -. uses .-> Shared
-    Identity -- "identity.user_* events (outbox)" --> Out((other systems))
+    ChangeManagement -. uses .-> Shared
+    ChangeManagement -- "change_management.gmud_* events (outbox)" --> Out((other systems))
 ```
 
 | Relationship | How |
@@ -31,9 +31,6 @@ optional fields); otherwise publish the next version beside it.
 
 | Event | Version | Payload | Reactions |
 | --- | --- | --- | --- |
-| `identity.user_registered` | 1 | `user_id`, `by` | broadcast and welcome email (identity) |
-| `identity.user_updated` | 1 | `user_id`, `by` | broadcast (identity) |
-| `identity.user_removed` | 1 | `user_id`, `by` | broadcast (identity) |
 | `change_management.gmud_created` | 1 | `id` | — |
 | `change_management.gmud_updated` | 1 | `id` | — |
 | `change_management.gmud_removed` | 1 | `id` | — |

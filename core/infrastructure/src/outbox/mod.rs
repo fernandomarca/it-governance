@@ -48,7 +48,7 @@ impl OutboxMessageModel {
 /// An event other contexts and systems may consume. Its JSON is a published contract: change it
 /// only compatibly (add optional fields), or publish a new `VERSION` next to the old one.
 pub trait IntegrationEvent: Serialize {
-    /// `<context>.<event>`, such as `identity.user_registered`.
+    /// `<context>.<event>`, such as `change_management.gmud_created`.
     const TYPE: &'static str;
     const VERSION: i32;
 

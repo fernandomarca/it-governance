@@ -7,8 +7,7 @@ use crate::http::errors::CoreError;
 use crate::http::middleware::HandleInertiaRequests;
 use crate::http::middleware::correlation_id;
 use crate::routes;
-use infrastructure::identity::UserModel;
-use laravel::{inertia, model};
+use laravel::inertia;
 
 laravel::db::migrations!(fn migrations = "database/migrations");
 
@@ -41,15 +40,8 @@ pub fn configure() -> ApplicationBuilder {
                     .with_status(error.status())
             });
         })
-        .with_auth(|auth, _| {
-            auth.session::<model::Users<UserModel>>();
-        })
         .with_routing(|routing, _| {
-            routing
-                .web(routes::web::routes)
-                .api(routes::api::routes)
-                .channels(routes::channels::routes)
-                .health("/up");
+            routing.web(routes::web::routes).api(routes::api::routes).health("/up");
         })
         .with_middleware(|middleware, _| {
             middleware.web(|web| {

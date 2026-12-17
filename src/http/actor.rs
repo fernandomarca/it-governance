@@ -1,16 +1,8 @@
 use application::Actor;
-use infrastructure::identity::UserModel;
 use uuid::Uuid;
 
-/// The use cases' view of the signed-in user.
-pub fn actor(user: &UserModel) -> Actor {
-    Actor {
-        id: user.id,
-        is_admin: user.is_admin(),
-    }
-}
-
-/// Whoever uses the pages that need no sign-in yet (the GMUD form): the nil id, no admin rights.
+/// Quem usa o sistema enquanto não há autenticação (ela virá de um Keycloak à parte): id nulo,
+/// sem direitos de administrador.
 pub fn anonymous() -> Actor {
     Actor {
         id: Uuid::nil(),
